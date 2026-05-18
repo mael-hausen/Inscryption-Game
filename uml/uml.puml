@@ -1,7 +1,8 @@
-@startuml Inscryption_Phase_1
+@startuml Inscryption_Phase_1_Maj
 
 skinparam style strictuml
 skinparam classAttributeIconSize 0
+skinparam linetype ortho
 
 package model {
 
@@ -32,9 +33,44 @@ package model {
         + CarteObstacle(nom : String, pv : int)
     }
 
-    class FabriqueCartes {
-        + {static} creerCarte(nom : String) : Carte
-        + {static} creerPiocheInitiale() : List<Carte>
+    ' --- Sous-classes spécifiques des Animaux ---
+    class CarteChat {
+        + CarteChat()
+    }
+    class CarteGrizzly {
+        + CarteGrizzly()
+    }
+    class CarteCoyote {
+        + CarteCoyote()
+    }
+    class CarteMoineau {
+        + CarteMoineau()
+    }
+    class CarteCorbeau {
+        + CarteCorbeau()
+    }
+    class CarteEcureuil {
+        + CarteEcureuil()
+    }
+    class CarteHermine {
+        + CarteHermine()
+    }
+    class CarteLouveteau {
+        + CarteLouveteau()
+    }
+    class CarteLoup {
+        + CarteLoup()
+    }
+    class CartePunaise {
+        + CartePunaise()
+    }
+
+    ' --- Sous-classes spécifiques des Obstacles ---
+    class CarteRocher {
+        + CarteRocher()
+    }
+    class CarteSapin {
+        + CarteSapin()
     }
 
     class Joueur {
@@ -42,7 +78,7 @@ package model {
         - main : List<Carte>
         - pioche : List<Carte>
         - nombreOs : int
-        + Joueur(nom : String, piocheInitiale : List<Carte>)
+        + Joueur(nom : String)
         + piocher() : void
         + sacrifierAnimal(position : int) : void
         + getMain() : List<Carte>
@@ -77,7 +113,6 @@ package model {
         + verifierFinPartie() : boolean
         + getScore() : int
     }
-
 }
 
 package view {
@@ -88,18 +123,33 @@ package view {
     }
 }
 
-' Relations d'héritage
+' Héritages principaux
 Carte <|-- CarteAnimal
 Carte <|-- CarteObstacle
 
-' Relations de composition et d'agrégation
+' Héritages des animaux spécifiques
+CarteAnimal <|-- CarteChat
+CarteAnimal <|-- CarteGrizzly
+CarteAnimal <|-- CarteCoyote
+CarteAnimal <|-- CarteMoineau
+CarteAnimal <|-- CarteCorbeau
+CarteAnimal <|-- CarteEcureuil
+CarteAnimal <|-- CarteHermine
+CarteAnimal <|-- CarteLouveteau
+CarteAnimal <|-- CarteLoup
+CarteAnimal <|-- CartePunaise
+
+' Héritages des obstacles spécifiques
+CarteObstacle <|-- CarteRocher
+CarteObstacle <|-- CarteSapin
+
+' Relations de structure
 MoteurJeu "1" *-- "1" Plateau : contient >
 MoteurJeu "1" *-- "2" Joueur : gère >
-Joueur "1" *-- "0..*" Carte : possède dans sa main/pioche >
-Plateau "1" -- "0..4" Carte : contient sur ses lignes >
+Joueur "1" *-- "0..*" Carte : possède dans main/pioche >
+Plateau "1" -- "0..4" Carte : contient >
 
-' Dépendances
-FabriqueCartes ..> Carte : crée >
+' Dépendance d'affichage
 InterfaceConsole ..> MoteurJeu : affiche >
 
 @enduml
