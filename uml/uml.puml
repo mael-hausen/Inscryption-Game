@@ -1,0 +1,105 @@
+@startuml Inscryption_Phase_1
+
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+
+package model {
+
+    abstract class Carte {
+        - nom : String
+        - pointsDeVie : int
+        + Carte(nom : String, pv : int)
+        + getNom() : String
+        + getPointsDeVie() : int
+        + setPointsDeVie(pv : int) : void
+        + estMorte() : boolean
+    }
+
+    class CarteAnimal {
+        - attaque : int
+        - coutSang : int
+        - coutOs : int
+        - estVolant : boolean
+        + CarteAnimal(nom : String, pv : int, att : int, sang : int, os : int, volant : boolean)
+        + getAttaque() : int
+        + getCoutSang() : int
+        + getCoutOs() : int
+        + isVolant() : boolean
+        + subirDegats(degats : int) : void
+    }
+
+    class CarteObstacle {
+        + CarteObstacle(nom : String, pv : int)
+    }
+
+    class FabriqueCartes {
+        + {static} creerCarte(nom : String) : Carte
+        + {static} creerPiocheInitiale() : List<Carte>
+    }
+
+    class Joueur {
+        - nom : String
+        - main : List<Carte>
+        - pioche : List<Carte>
+        - nombreOs : int
+        + Joueur(nom : String, piocheInitiale : List<Carte>)
+        + piocher() : void
+        + sacrifierAnimal(position : int) : void
+        + getMain() : List<Carte>
+        + getPioche() : List<Carte>
+        + getNombreOs() : int
+        + ajouterOs(montant : int) : void
+    }
+
+    class Plateau {
+        - casesAdversaire : Carte[4]
+        - casesJoueur : Carte[4]
+        - previsionsAdversaire : Carte[4]
+        + Plateau()
+        + placerCarteJoueur(carte : Carte, position : int) : boolean
+        + placerCarteAdversaire(carte : Carte, position : int) : boolean
+        + prevoirCarteAdversaire(carte : Carte, position : int) : void
+        + getCasesJoueur() : Carte[]
+        + getCasesAdversaire() : Carte[]
+        + getPrevisionsAdversaire() : Carte[]
+    }
+
+    class MoteurJeu {
+        - score : int
+        - joueur : Joueur
+        - adversaireIA : Joueur
+        - plateau : Plateau
+        - tourActuel : int
+        + MoteurJeu()
+        + lancerNouvellePartie() : void
+        + executerTourAdversaire() : void
+        + resoudrePhaseCombat() : String
+        + verifierFinPartie() : boolean
+        + getScore() : int
+    }
+
+}
+
+package view {
+    class InterfaceConsole {
+        + afficherJeu(moteur : MoteurJeu) : void
+        + lireActionUtilisateur() : String
+        + afficherMessageErreur(msg : String) : void
+    }
+}
+
+' Relations d'héritage
+Carte <|-- CarteAnimal
+Carte <|-- CarteObstacle
+
+' Relations de composition et d'agrégation
+MoteurJeu "1" *-- "1" Plateau : contient >
+MoteurJeu "1" *-- "2" Joueur : gère >
+Joueur "1" *-- "0..*" Carte : possède dans sa main/pioche >
+Plateau "1" -- "0..4" Carte : contient sur ses lignes >
+
+' Dépendances
+FabriqueCartes ..> Carte : crée >
+InterfaceConsole ..> MoteurJeu : affiche >
+
+@enduml
