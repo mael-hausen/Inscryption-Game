@@ -120,6 +120,7 @@ package presentation {
         + afficherPlateauEtMain(jeu : GestionnaireJeu)
         + recupererActionJoueur() : String
         + afficherErreur(message : String)
+        + afficherLignePlateau(Carte[] : Ligne)
     }
 }
 
