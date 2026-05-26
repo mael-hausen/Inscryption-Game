@@ -8,19 +8,19 @@ package jeu {
 
     abstract class Carte {
         - nom : String
-        - pointsDeVie : int
-        + Carte(nom : String, pv : int)
+        - pointsDeVie : Integer
+        + Carte(nom : String, pv : Integer)
         + getNom() : String
-        + getPointsDeVie() : int
-        + setPointsDeVie(pv : int) : void
-        + estMorte() : boolean
+        + getPointsDeVie() : Integer
+        + setPointsDeVie(pv : int)
+        + estMorte() : Boolean
     }
 
     class CarteAnimal {
-        - attaque : int
-        - coutSang : int
-        - coutOs : int
-        - estVolant : boolean
+        - attaque : Integer
+        - coutSang : Integer
+        - coutOs : Integer
+        - estVolant : Boolean
         + CarteAnimal(nom : String, pv : int, att : int, sang : int, os : int, volant : boolean)
         + getAttaque() : int
         + getCoutSang() : int

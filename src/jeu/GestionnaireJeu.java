@@ -38,7 +38,7 @@ public class GestionnaireJeu {
     }
 
     public void demarrerPartie(){
-        while(this.)
+        while(this.);
     }
 
     public void jouerTourOrdinateur(){
