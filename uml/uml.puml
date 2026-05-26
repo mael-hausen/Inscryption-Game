@@ -1,9 +1,10 @@
-@startuml Inscryption_Phase_1
+@startuml Inscryption_Phase_1_Francais
 
 skinparam style strictuml
 skinparam classAttributeIconSize 0
+skinparam linetype ortho
 
-package model {
+package jeu{
 
     abstract class Carte {
         - nom : String
@@ -24,67 +25,101 @@ package model {
         + getAttaque() : int
         + getCoutSang() : int
         + getCoutOs() : int
-        + isVolant() : boolean
-        + subirDegats(degats : int) : void
+        + estVolant() : boolean
+        + perdrePointsDeVie(montant : int) : void
     }
 
     class CarteObstacle {
         + CarteObstacle(nom : String, pv : int)
     }
 
-    class FabriqueCartes {
-        + {static} creerCarte(nom : String) : Carte
-        + {static} creerPiocheInitiale() : List<Carte>
+    ' --- Les Animaux du jeu ---
+    class CarteChat {
+        + CarteChat()
+    }
+    class CarteGrizzly {
+        + CarteGrizzly()
+    }
+    class CarteCoyote {
+        + CarteCoyote()
+    }
+    class CarteMoineau {
+        + CarteMoineau()
+    }
+    class CarteCorbeau {
+        + CarteCorbeau()
+    }
+    class CarteEcureuil {
+        + CarteEcureuil()
+    }
+    class CarteHermine {
+        + CarteHermine()
+    }
+    class CarteLouveteau {
+        + CarteLouveteau()
+    }
+    class CarteLoup {
+        + CarteLoup()
+    }
+    class CartePunaise {
+        + CartePunaise()
+    }
+
+    ' --- Les Obstacles du jeu ---
+    class CarteRocher {
+        + CarteRocher()
+    }
+    class CarteSapin {
+        + CarteSapin()
     }
 
     class Joueur {
         - nom : String
         - main : List<Carte>
         - pioche : List<Carte>
-        - nombreOs : int
-        + Joueur(nom : String, piocheInitiale : List<Carte>)
-        + piocher() : void
-        + sacrifierAnimal(position : int) : void
+        - reserveOs : int
+        + Joueur(nom : String)
+        + piocherCarte() : void
+        + sacrifierCarte(position : int) : void
         + getMain() : List<Carte>
         + getPioche() : List<Carte>
-        + getNombreOs() : int
-        + ajouterOs(montant : int) : void
+        + getReserveOs() : int
+        + ajouterOs(quantite : int) : void
     }
 
     class Plateau {
-        - casesAdversaire : Carte[4]
-        - casesJoueur : Carte[4]
-        - previsionsAdversaire : Carte[4]
+        - ligneAdversaire : Carte[4]
+        - ligneJoueur : Carte[4]
+        - lignePrevisionsAdversaire : Carte[4]
         + Plateau()
-        + placerCarteJoueur(carte : Carte, position : int) : boolean
-        + placerCarteAdversaire(carte : Carte, position : int) : boolean
-        + prevoirCarteAdversaire(carte : Carte, position : int) : void
-        + getCasesJoueur() : Carte[]
-        + getCasesAdversaire() : Carte[]
-        + getPrevisionsAdversaire() : Carte[]
+        + poserCarteJoueur(carte : Carte, position : int) : boolean
+        + poserCarteAdversaire(carte : Carte, position : int) : boolean
+        + preparerAttaqueAdversaire(carte : Carte, position : int) : void
+        + getLigneJoueur() : Carte[]
+        + getLigneAdversaire() : Carte[]
+        + getLignePrevisionsAdversaire() : Carte[]
     }
 
-    class MoteurJeu {
+    class GestionnaireJeu {
         - score : int
-        - joueur : Joueur
-        - adversaireIA : Joueur
+        - humain : Joueur
+        - ordinateur : Joueur
         - plateau : Plateau
-        - tourActuel : int
-        + MoteurJeu()
-        + lancerNouvellePartie() : void
-        + executerTourAdversaire() : void
-        + resoudrePhaseCombat() : String
-        + verifierFinPartie() : boolean
+        - numeroTour : int
+        + GestionnaireJeu()
+        + démarrerPartie() : void
+        + jouerTourOrdinateur() : void
+        + lancerAttaques() : String
+        + verifierFinDePartie() : boolean
         + getScore() : int
     }
-
 }
 
-package view {
+package presentation {
     class InterfaceConsole {
-        + afficherJeu(moteur : MoteurJeu) : void
-        + lireActionUtilisateur() : String
-        + afficherMessageErreur(msg : String) : void
+        + afficherPlateauEtMain(jeu : GestionnaireJeu) : void
+        + recupererActionJoueur() : String
+        + afficherErreur(message : String) : void
     }
 }
 
@@ -92,14 +127,29 @@ package view {
 Carte <|-- CarteAnimal
 Carte <|-- CarteObstacle
 
-' Relations de composition et d'agrégation
-MoteurJeu "1" *-- "1" Plateau : contient >
-MoteurJeu "1" *-- "2" Joueur : gère >
-Joueur "1" *-- "0..*" Carte : possède dans sa main/pioche >
-Plateau "1" -- "0..4" Carte : contient sur ses lignes >
+' Héritages des animaux
+CarteAnimal <|-- CarteChat
+CarteAnimal <|-- CarteGrizzly
+CarteAnimal <|-- CarteCoyote
+CarteAnimal <|-- CarteMoineau
+CarteAnimal <|-- CarteCorbeau
+CarteAnimal <|-- CarteEcureuil
+CarteAnimal <|-- CarteHermine
+CarteAnimal <|-- CarteLouveteau
+CarteAnimal <|-- CarteLoup
+CarteAnimal <|-- CartePunaise
 
-' Dépendances
-FabriqueCartes ..> Carte : crée >
-InterfaceConsole ..> MoteurJeu : affiche >
+' Héritages des obstacles
+CarteObstacle <|-- CarteRocher
+CarteObstacle <|-- CarteSapin
+
+' Relations de possession (Associations)
+GestionnaireJeu "1" *-- "1" Plateau : possède >
+GestionnaireJeu "1" *-- "2" Joueur : gère >
+Joueur "1" *-- "0..*" Carte : a en main/pioche >
+Plateau "1" -- "0..4" Carte : contient >
+
+' Dépendance d'affichage
+InterfaceConsole ..> GestionnaireJeu : utilise >
 
 @enduml
