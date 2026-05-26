@@ -20,7 +20,7 @@ public class GestionnaireJeu {
     {
         m_score = 0;
         m_humain = new Joueur();
-        m_ordinateur = new Joueur();
+        m_ordinateur = new Joueur("Ordinateur");
         m_plateau = new Plateau();
         m_numeroTour = 0;
         m_numeroPartie = 0;
@@ -31,14 +31,26 @@ public class GestionnaireJeu {
         while(!this.verifierFinDuJeu()){
             demarrerPartie();
         }
-        System.out.println("\n--------------------------------------------------------------------");
-        System.out.println("PARTIE TERMINEE !");
+        System.out.println("\n\n\n--------------------------------------------------------------------");
+        System.out.println("JEU TERMINEE !");
         System.out.println("\nVOTRE SCORE : " + m_nbVictoire + " parties remportées.");
         System.out.println("\n--------------------------------------------------------------------");
     }
 
     public void demarrerPartie(){
-        while(this.);
+
+        m_numeroPartie++;
+        
+            System.out.println("\n\n\n--------------------------------------------------------------------");
+            System.out.println("\nNOUVELLE PARTIE");
+            System.out.println("\n---------------");
+
+
+
+
+
+
+
     }
 
     public void jouerTourOrdinateur(){

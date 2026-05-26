@@ -24,4 +24,6 @@ public class InterfaceConsole {
     public void afficherErreur(String message)
     {
     }
+
+    public void afficherNvPartie
 }
