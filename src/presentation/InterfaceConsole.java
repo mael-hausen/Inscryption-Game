@@ -15,5 +15,10 @@ public class InterfaceConsole {
     {
     }
 
-    public void afficherNvPartie
+    public static void afficherNvPartie()
+    {
+        System.out.println("\n\n\n--------------------------------------------------------------------");
+        System.out.println("\nNOUVELLE PARTIE");
+        System.out.println("\n---------------");
+    }
 }

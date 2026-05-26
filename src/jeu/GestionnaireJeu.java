@@ -1,4 +1,5 @@
 package jeu;
+import presentation.InterfaceConsole
 
 public class GestionnaireJeu {
 
@@ -41,9 +42,8 @@ public class GestionnaireJeu {
 
         m_numeroPartie++;
         
-            System.out.println("\n\n\n--------------------------------------------------------------------");
-            System.out.println("\nNOUVELLE PARTIE");
-            System.out.println("\n---------------");
+        InterfaceConsole.afficherNvPartie();
+
 
 
 
@@ -95,5 +95,16 @@ public class GestionnaireJeu {
             return false;
         }
     }
+
+    public Joueur getHumain()
+    {
+        return m_humain;
+
+    }
+
+    public Joueur getOrdinateur()
+    {
+        return m_ordinateur;    }
+
 
 }
