@@ -39,6 +39,8 @@ public class GestionnaireJeu {
 
     public void demarrerPartie(){
 
+        m_numeroPartie++;
+        
             System.out.println("\n\n\n--------------------------------------------------------------------");
             System.out.println("\nNOUVELLE PARTIE");
             System.out.println("\n---------------");
@@ -48,7 +50,7 @@ public class GestionnaireJeu {
 
 
 
-            m_numeroPartie++;
+
     }
 
     public void jouerTourOrdinateur(){
