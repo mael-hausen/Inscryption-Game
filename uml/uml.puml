@@ -4,7 +4,7 @@ skinparam style strictuml
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 
-package jeu{
+package jeu {
 
     abstract class Carte {
         - nom : String
@@ -33,7 +33,7 @@ package jeu{
         + CarteObstacle(nom : String, pv : int)
     }
 
-    ' --- Les Animaux du jeu ---
+    ' --- Les Animaux ---
     class CarteChat {
         + CarteChat()
     }
@@ -65,7 +65,7 @@ package jeu{
         + CartePunaise()
     }
 
-    ' --- Les Obstacles du jeu ---
+    ' --- Les Obstacles ---
     class CarteRocher {
         + CarteRocher()
     }
@@ -80,7 +80,6 @@ package jeu{
         - reserveOs : int
         + Joueur(nom : String)
         + piocherCarte() : void
-        + sacrifierCarte(position : int) : void
         + getMain() : List<Carte>
         + getPioche() : List<Carte>
         + getReserveOs() : int
@@ -88,12 +87,13 @@ package jeu{
     }
 
     class Plateau {
-        - ligneAdversaire : Carte[4]
-        - ligneJoueur : Carte[4]
-        - lignePrevisionsAdversaire : Carte[4]
+        - ligneAdversaire : Carte[]
+        - ligneJoueur : Carte[]
+        - lignePrevisionsAdversaire : Carte[]
         + Plateau()
         + poserCarteJoueur(carte : Carte, position : int) : boolean
         + poserCarteAdversaire(carte : Carte, position : int) : boolean
+        + sacrifierCarte(position : int) : boolean
         + preparerAttaqueAdversaire(carte : Carte, position : int) : void
         + getLigneJoueur() : Carte[]
         + getLigneAdversaire() : Carte[]
@@ -143,7 +143,7 @@ CarteAnimal <|-- CartePunaise
 CarteObstacle <|-- CarteRocher
 CarteObstacle <|-- CarteSapin
 
-' Relations de possession (Associations)
+' Relations de possession
 GestionnaireJeu "1" *-- "1" Plateau : possède >
 GestionnaireJeu "1" *-- "2" Joueur : gère >
 Joueur "1" *-- "0..*" Carte : a en main/pioche >
