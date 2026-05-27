@@ -1,7 +1,4 @@
 package jeu;
-import presentation.InterfaceConsole;
-
-import static presentation.InterfaceConsole.afficherFinJeu;
 
 public class GestionnaireJeu {
 

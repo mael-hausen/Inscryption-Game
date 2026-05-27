@@ -8,29 +8,29 @@ package jeu {
 
     abstract class Carte {
         - nom : String
-        - pointsDeVie : int
-        + Carte(nom : String, pv : int)
+        - pv : Integer
+        + Carte(nom : String, pv : Integer)
         + getNom() : String
-        + getPointsDeVie() : int
-        + setPointsDeVie(pv : int) : void
-        + estMorte() : boolean
+        + getPV() : Integer
+        + setPV(pv : Integer)
+        + estMorte() : Boolean
     }
 
     class CarteAnimal {
-        - attaque : int
-        - coutSang : int
-        - coutOs : int
-        - estVolant : boolean
-        + CarteAnimal(nom : String, pv : int, att : int, sang : int, os : int, volant : boolean)
-        + getAttaque() : int
-        + getCoutSang() : int
-        + getCoutOs() : int
-        + estVolant() : boolean
-        + perdrePointsDeVie(montant : int) : void
+        - attaque : Integer
+        - coutSang : Integer
+        - coutOs : Integer
+        - estVolant : Boolean
+        + CarteAnimal(nom : String, pv : Integer, att : Integer, sang : Integer, os : Integer, volant : Boolean)
+        + getAttaque() : Integer
+        + getCoutSang() : Integer
+        + getCoutOs() : Integer
+        + estVolant() : Boolean
+        + perdrePointsDeVie(montant : Integer)
     }
 
     class CarteObstacle {
-        + CarteObstacle(nom : String, pv : int)
+        + CarteObstacle(nom : String, pv : Integer)
     }
 
     ' --- Les Animaux ---
@@ -77,13 +77,13 @@ package jeu {
         - nom : String
         - main : List<Carte>
         - pioche : List<Carte>
-        - reserveOs : int
+        - reserveOs : Integer
         + Joueur(nom : String)
-        + piocherCarte() : void
+        + piocherCarte()
         + getMain() : List<Carte>
         + getPioche() : List<Carte>
-        + getReserveOs() : int
-        + ajouterOs(quantite : int) : void
+        + getReserveOs() : Integer
+        + ajouterOs(quantite : Integer)
     }
 
     class Plateau {
@@ -91,35 +91,36 @@ package jeu {
         - ligneJoueur : Carte[]
         - lignePrevisionsAdversaire : Carte[]
         + Plateau()
-        + poserCarteJoueur(carte : Carte, position : int) : boolean
-        + poserCarteAdversaire(carte : Carte, position : int) : boolean
-        + sacrifierCarte(position : int) : boolean
-        + preparerAttaqueAdversaire(carte : Carte, position : int) : void
+        + poserCarteJoueur(carte : Carte, position : Integer) : Boolean
+        + poserCarteAdversaire(carte : Carte, position : Integer) : Boolean
+        + sacrifierCarte(position : Integer) : Boolean
+        + preparerAttaqueAdversaire(carte : Carte, position : Integer)
         + getLigneJoueur() : Carte[]
         + getLigneAdversaire() : Carte[]
         + getLignePrevisionsAdversaire() : Carte[]
     }
 
     class GestionnaireJeu {
-        - score : int
+        - score : Integer
         - humain : Joueur
         - ordinateur : Joueur
         - plateau : Plateau
-        - numeroTour : int
+        - numeroTour : Integer
         + GestionnaireJeu()
-        + démarrerPartie() : void
-        + jouerTourOrdinateur() : void
+        + démarrerPartie()
+        + jouerTourOrdinateur()
         + lancerAttaques() : String
-        + verifierFinDePartie() : boolean
-        + getScore() : int
+        + verifierFinDePartie() : Boolean
+        + getScore() : Integer
     }
 }
 
 package presentation {
     class InterfaceConsole {
-        + afficherPlateauEtMain(jeu : GestionnaireJeu) : void
+        + afficherPlateauEtMain(jeu : GestionnaireJeu)
         + recupererActionJoueur() : String
-        + afficherErreur(message : String) : void
+        + afficherErreur(message : String)
+        + afficherLignePlateau(Carte[] : Ligne)
     }
 }
 
