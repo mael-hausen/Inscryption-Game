@@ -1,4 +1,6 @@
-package jeu;
+package animaux;
+
+import jeu.CarteAnimal;
 
 public class CarteHermine extends CarteAnimal {
     public CarteHermine() {

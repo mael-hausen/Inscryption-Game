@@ -32,7 +32,7 @@ package jeu {
     class CarteObstacle {
         + CarteObstacle(nom : String, pv : Integer)
     }
-
+package animaux {
     ' --- Les Animaux ---
     class CarteChat {
         + CarteChat()
@@ -64,7 +64,7 @@ package jeu {
     class CartePunaise {
         + CartePunaise()
     }
-
+}
     ' --- Les Obstacles ---
     class CarteRocher {
         + CarteRocher()

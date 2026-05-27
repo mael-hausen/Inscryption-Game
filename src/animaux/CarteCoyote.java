@@ -1,4 +1,6 @@
-package jeu;
+package animaux;
+
+import jeu.CarteAnimal;
 
 public class CarteCoyote extends CarteAnimal {
     public CarteCoyote() {
