@@ -44,6 +44,9 @@ public class Joueur {
         System.out.println("-> " + carteCible.getNom() + " a été sacrifié. +1 Os pour " + joueur.getNom());
 
     }
+    public void melangerPioche() {
+        java.util.Collections.shuffle(this.m_pioche);
+    }
 
     public List<Carte> getMain() {
         return this.m_main;
