@@ -8,11 +8,11 @@ package jeu {
 
     abstract class Carte {
         - nom : String
-        - pointsDeVie : Integer
+        - pv : Integer
         + Carte(nom : String, pv : Integer)
         + getNom() : String
-        + getPointsDeVie() : Integer
-        + setPointsDeVie(pv : int)
+        + getPV() : Integer
+        + setPV(pv : Integer)
         + estMorte() : Boolean
     }
 
