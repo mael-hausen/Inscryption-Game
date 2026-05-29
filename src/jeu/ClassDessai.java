@@ -25,7 +25,7 @@ public class GestionnaireJeu {
         this.nbVictoire = 0;
     }
 
-    // --- INITIALISATION DE LA PARTIE ---
+    // Initialisation partie
     public void démarrerPartie() {
         this.score = 0;
         this.numeroTour = 1;
@@ -46,7 +46,7 @@ public class GestionnaireJeu {
         this.plateau.preparerAttaqueAdversaire(new CarteCoyote(), 1);
     }
 
-    // --- COMPORTEMENT DE L'ORDINATEUR ---
+    // ordinateur
     public void jouerTourOrdinateur() {
         Carte[] previsions = this.plateau.getLignePrevisionsAdversaire();
 
@@ -66,7 +66,7 @@ public class GestionnaireJeu {
         this.numeroTour++;
     }
 
-    // --- PHASE DE COMBAT LIGNE PAR LIGNE ---
+    // combat
     public String lancerAttaques() {
         Carte[] ligneJ = this.plateau.getLigneJoueur();
         Carte[] ligneA = this.plateau.getLigneAdversaire();
@@ -115,7 +115,7 @@ public class GestionnaireJeu {
         return "Phase d'attaque terminée.";
     }
 
-    // --- VÉRIFICATION DES CONDITIONS DE FIN ---
+    // fin
     public Boolean verifierFinDePartie() {
         if (this.score >= 5) {
             this.nbVictoire++;
@@ -125,8 +125,7 @@ public class GestionnaireJeu {
         }
         return false;
     }
-
-    // --- GETTERS ---
+    //-
     public int getScore() {
         return this.score;
     }

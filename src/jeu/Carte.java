@@ -1,7 +1,7 @@
 package jeu;
 
 public class Carte {
-    private String m_nom;
+    private final String m_nom;
     private int m_pv;
 
     public Carte(String nom, int pv)
@@ -20,9 +20,7 @@ public class Carte {
     }
 
     public Boolean estMorte() {
-        if (this.m_pv == 0)
-            return true;
-        return false;
+        return this.m_pv == 0;
     }
 
     public void setPV(int pv) {
