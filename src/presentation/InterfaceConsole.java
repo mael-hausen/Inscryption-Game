@@ -10,21 +10,31 @@ public class InterfaceConsole {
 //Cette classe comporte les différents affichage nécessaire a la partie
 
 
-    public void afficherPlateauEtMain(GestionnaireJeu jeu)
+    public static void afficherPlateauEtMain(GestionnaireJeu jeu)
     {
+
+    }
     private Scanner scanner;
 
     public InterfaceConsole() {
         this.scanner = new Scanner(System.in);
     }
 
-    public String recupererActionJoueur()
+    public static String recupererActionJoueur()
     {
+
     }
 
-    public void afficherErreur(String message)
+    public static void afficherErreur(String message)
     {
         System.out.println("ERREUR : " + message);
+    }
+
+    public static void afficherNvPartie() {
+        System.out.println("\n\n\n--------------------------------------------------------------------");
+        System.out.println("\n                        NOUVELLE PARTIE");
+
+        System.out.println("\n--------------------------------------------------------------------");
     }
 
     public void afficherLignePlateau(Carte[] ligne) {
@@ -32,13 +42,13 @@ public class InterfaceConsole {
             if (ligne[i] == null) {
                 System.out.print("[ Vide ] ");
             } else {
-                System.out.print("[" + ligne[i].getNom() + " (PV: " + ligne[i].getPointsDeVie() + ")] ");
+                System.out.print("[" + ligne[i].getNom() + " (PV: " + ligne[i].getPV() + ")] ");
             }
         }
         System.out.println();
     }
 
-    public static void afficherDebutJeu()
+    public void afficherDebutJeu()
     {
 
         System.out.println("\n\n\n--------------------------------------------------------------------");

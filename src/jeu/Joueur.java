@@ -48,11 +48,11 @@ public class Joueur {
         java.util.Collections.shuffle(this.m_pioche);
     }
 
-    public List<Carte> getMain() {
+    public ArrayList<Carte> getMain() {
         return this.m_main;
     }
 
-    public List<Carte> getPioche() {
+    public ArrayList<Carte> getPioche() {
         return this.m_pioche;
     }
 
