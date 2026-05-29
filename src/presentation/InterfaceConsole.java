@@ -41,7 +41,7 @@ public class InterfaceConsole {
         } else {
             for (int i = 0; i < humain.getMain().size(); i++) {
                 Carte c = humain.getMain().get(i);
-                System.out.println("  (" + i + ") " + c.getNom() + " [PV: " + c.getPointsDeVie() + "]");
+                System.out.println("  (" + i + ") " + c.getNom() + " [PV: " + c.getPV() + "]");
             }
         }
         System.out.println("=============================================================\n");
@@ -71,7 +71,7 @@ public class InterfaceConsole {
             if (ligne[i] == null) {
                 System.out.print("[ Vide ] ");
             } else {
-                System.out.print("[" + ligne[i].getNom() + " (PV: " + ligne[i].getPointsDeVie() + ")] ");
+                System.out.print("[" + ligne[i].getNom() + " (PV: " + ligne[i].getPV() + ")] ");
             }
         }
         System.out.println();

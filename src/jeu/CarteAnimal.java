@@ -29,7 +29,7 @@ public class CarteAnimal extends Carte {
         return this.m_coutOs;
     }
 
-    public Boolean getEstVolant()
+    public Boolean estVolant()
     {
         return this.m_estVolant;
     }

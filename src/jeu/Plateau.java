@@ -1,9 +1,9 @@
 package jeu;
 
 public class Plateau {
-    private Carte[] ligneAdversaire;
-    private Carte[] ligneJoueur;
-    private Carte[] lignePrevisionsAdversaire;
+    private final Carte[] ligneAdversaire;
+    private final Carte[] ligneJoueur;
+    private final Carte[] lignePrevisionsAdversaire;
 
     public Plateau() {
         this.ligneJoueur = new Carte[4];
@@ -11,7 +11,7 @@ public class Plateau {
         this.lignePrevisionsAdversaire = new Carte[4];
     }
 
-    public Boolean poserCarteJoueur(Carte carte, Integer position) {
+    public Boolean poserCarteJoueur(Carte carte, int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
@@ -24,7 +24,7 @@ public class Plateau {
         return true;
     }
 
-    public Boolean poserCarteAdversaire(Carte carte, Integer position) {
+    public Boolean poserCarteAdversaire(Carte carte, int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
@@ -36,7 +36,7 @@ public class Plateau {
         return true;
     }
 
-    public Boolean sacrifierCarte(Integer position) {
+    public Boolean sacrifierCarte(int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
@@ -49,7 +49,7 @@ public class Plateau {
         return true;
     }
 
-    public void preparerAttaqueAdversaire(Carte carte, Integer position) {
+    public void preparerAttaqueAdversaire(Carte carte, int position) {
         if (position >= 0 && position < 4) {
             this.lignePrevisionsAdversaire[position] = carte;
         }
