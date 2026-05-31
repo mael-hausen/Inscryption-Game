@@ -1,4 +1,6 @@
 package jeu;
+import presentation.InterfaceConsole;
+import animaux.*;
 
 public class GestionnaireJeu {
 
@@ -22,8 +24,8 @@ public class GestionnaireJeu {
         m_humain = new Joueur("Joueur");
         m_ordinateur = new Joueur("Ordinateur");
         m_plateau = new Plateau();
-        m_numeroTour = 1;
-        m_numeroPartie = 1;
+        m_numeroTour = 0;
+        m_numeroPartie = 0;
         m_nbVictoire = 0;
     }
 
@@ -31,33 +33,151 @@ public class GestionnaireJeu {
         while(!this.verifierFinDuJeu()){
             demarrerPartie();
         }
-        System.out.println("\n\n\n--------------------------------------------------------------------");
-        System.out.println("JEU TERMINEE !");
-        System.out.println("\nVOTRE SCORE : " + m_nbVictoire + " parties remportées.");
-        System.out.println("\n--------------------------------------------------------------------");
+        InterfaceConsole.afficherFinJeu(m_nbVictoire);
     }
 
-    public void demarrerPartie(){
-
+    public void demarrerPartie() {
         m_numeroPartie++;
-        
-            System.out.println("\n\n\n--------------------------------------------------------------------");
-            System.out.println("\nNOUVELLE PARTIE");
-            System.out.println("\n---------------");
+        initialiserPartie();
 
+        InterfaceConsole.afficherNvPartie();
 
+        while (!verifierFinDePartie()) {
+            m_numeroTour++;
 
+            // DEBUT DU TOUR
+            // L'ordinateur affiche ses prévisions (ce qu'il va jouer au prochain tour)
+            prevoirProchainCoupOrdinateur();
+            // Le joueur pioche sa carte du tour
+            m_humain.piocherCarte();
 
+            // TOUR DE TABLE DU JOUEUR
+            boolean tourEnCours = true;
+            while (tourEnCours) {
+                InterfaceConsole.afficherPlateauEtMain(this);
 
+                String action = InterfaceConsole.recupererActionJoueur();
 
+                if (action.equalsIgnoreCase("fin")) {
+                    tourEnCours = false;
+                }
+                else if (action.startsWith("placer")) {
+                    traiterActionPlacement(action);
+                }
+                else {
+                    InterfaceConsole.afficherErreur("Commande inconnue. Utilisez [placer <num> <pos>] ou [fin]");
+                }
+            }
 
+            // PHASE D'ATTAQUE DU JOUEUR
+            lancerAttaques(m_humain);
+            if (verifierFinDePartie()) break;
+
+            // TOUR DE L'ORDINATEUR
+            jouerTourOrdinateur();
+
+            // PHASE D'ATTAQUE DE L'ORDINATEUR
+            lancerAttaques(m_ordinateur);
+        }
+    }
+
+    private void initialiserPartie() {
+        m_score = 0;
+        m_numeroTour = 0;
+
+        m_humain.getMain().clear();
+        m_humain.getPioche().clear();
+        m_ordinateur.getMain().clear();
+        m_ordinateur.getPioche().clear();
+
+        for (int i = 0; i < 10; i++) {
+            m_humain.getPioche().add(new CarteEcureuil());
+        }
+        for (int i = 0; i < 4; i++) {
+            m_humain.getPioche().add(new CarteHermine());
+        }
+        m_humain.getPioche().add(new CarteLouveteau());
+
+        for (int i = 0; i < 15; i++) {
+            m_ordinateur.getPioche().add(new CarteCoyote());
+        }
+
+        m_humain.melangerPioche();
+
+        // --- Pioche SCRIPTÉE de l'ordinateur selon la manche ---
+        if (m_numeroPartie == 1) {
+            // Manche 1 : Facile (que des Coyotes et des Moineaux)
+            for (int i = 0; i < 8; i++) { m_ordinateur.getPioche().add(new CarteCoyote()); }
+            for (int i = 0; i < 7; i++) { m_ordinateur.getPioche().add(new CarteMoineau()); }
+        }
+        else if (m_numeroPartie == 2) {
+            // Manche 2 : Intermédiaire (Introduction du Loup et de la Punaise)
+            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteCoyote()); }
+            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CartePunaise()); }
+            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteLoup()); }
+        }
+        else {
+            // Manche 3 : Le boss final (Grizzlys et Corbeaux)
+            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteCorbeau()); }
+            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteLoup()); }
+            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteGrizzly()); }
+        }
+
+        // L'ordinateur NE mélange PAS sa pioche pour respecter l'ordre d'insertion !
+
+        // 4. Pioche de départ (4 cartes chacun)
+        for (int i = 0; i < 4; i++) {
+            m_humain.piocherCarte();
+            m_ordinateur.piocherCarte();
+        }
+    }
+
+    public void prevoirProchainCoupOrdinateur() {
+        // --- MANCHE 1 ---
+        if (m_numeroPartie == 1) {
+            if (m_numeroTour == 0) { // Avant le Tour 1
+                m_plateau.preparerAttaqueAdversaire(new CarteLouveteau(), 0);
+                m_plateau.preparerAttaqueAdversaire(new CarteMoineau(), 2);
+            }
+            else if (m_numeroTour == 1) { // Avant le Tour 2
+                m_plateau.preparerAttaqueAdversaire(new CarteCoyote(), 1);
+            }
+        }
+        // --- MANCHE 2 ---
+        else if (m_numeroPartie == 2) {
+            if (m_numeroTour == 0) {
+                // Elle commence plus fort : une Punaise pour t'affaiblir dès le départ
+                m_plateau.preparerAttaqueAdversaire(new CartePunaise(), 1);
+            }
+            else if (m_numeroTour == 1) {
+                // Tour 2 : un Loup arrive en case 3 !
+                m_plateau.preparerAttaqueAdversaire(new CarteLoup(), 3);
+            }
+            else if (m_numeroTour == 2) {
+                m_plateau.preparerAttaqueAdversaire(new CarteCoyote(), 0);
+            }
+        }
+        // --- MANCHE 3 (BOSS) ---
+        else if (m_numeroPartie == 3) {
+            if (m_numeroTour == 0) {
+                // Direct un Corbeau volant en case 2
+                m_plateau.preparerAttaqueAdversaire(new CarteCorbeau(), 2);
+            }
+            else if (m_numeroTour == 1) {
+                // L'ordinateur pose un énorme Grizzly en plein milieu !
+                m_plateau.preparerAttaqueAdversaire(new CarteGrizzly(), 1);
+            }
+            else if (m_numeroTour == 3) {
+                m_plateau.preparerAttaqueAdversaire(new CarteLoup(), 0);
+            }
+        }
     }
 
     public void jouerTourOrdinateur(){
 
     }
 
-    public String lancerAttaques(){
+    public void lancerAttaques(Joueur attaquand){
 
     }
 
@@ -88,16 +208,26 @@ public class GestionnaireJeu {
 
     public boolean verifierFinDuJeu(){
         if(m_numeroPartie == 3)
+        {
             return true;
-        return false;
         }
-
-    public Plateau getPlateau() {
-        return this.m_plateau;
+        else {
+            return false;
+        }
     }
 
-    public Joueur getHumain() {
-        return this.m_humain;
+    public Joueur getHumain()
+    {
+        return m_humain;
+
     }
 
+    public Joueur getOrdinateur()
+    {
+        return m_ordinateur;    }
+
+    public int getnbVictoire ()
+    {
+        return m_nbVictoire;
+    }
 }

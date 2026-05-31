@@ -137,7 +137,7 @@ Chat |0  |1  | 1  | 0         | non | Nombreuses Vies
 Grizzly | 4| 6 | 3| 0 | non |
 Coyote | 2 | 1 | 0 |4 | non |
 Moineau | 1 | 2 | 1 | 0 | oui |
-Corbeau |2 | 3| 2 | 0 | oui |
+Corbeau |2 | 3| 2 | 0 | oui |ous pouvez ajouter à votre pioche une nouvelle carte parmi deux cartes proposées.
 Ecureuil | 0 | 1 | 0 | 0 | non |
 Hermine | 1 | 3 | 1 |0 | non |
 Louveteau | 1| 1 | 1 |0  | non | Croissance
