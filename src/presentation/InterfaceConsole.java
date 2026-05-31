@@ -96,7 +96,7 @@ public class InterfaceConsole {
 
         System.out.println("\n\n\n--------------------------------------------------------------------");
         System.out.println("\n                      BIENVENUE DANS INSCRYPTION");
-        System.out.println("\n\n\n--------------------------------------------------------------------");
+        System.out.println("\n\n\n---------------------------------------------------------------------");
 
     }
 
