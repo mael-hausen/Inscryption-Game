@@ -5,45 +5,43 @@ import java.util.List;
 
 public class Joueur {
 
-    private String nom;
-    private List<Carte> main;
-    private List<Carte> pioche;
-    private int reserveOs;
+    private String m_nom;
+    private List<Carte> m_main;
+    private List<Carte> m_pioche;
+    private int m_reserveOs;
 
     public Joueur(String nom) {
-        this.nom = nom;
-        this.main = new ArrayList<>();
-        this.pioche = new ArrayList<>();
-        this.reserveOs = 0;
+        this.m_nom = nom;
+        this.m_main = new ArrayList<>();
+        this.m_pioche = new ArrayList<>();
+        this.m_reserveOs = 0;
     }
 
     public void piocherCarte() {
-        if (!this.pioche.isEmpty()) {
-            // Retire l'élément à l'index 0 et l'ajoute directement à la main
-            this.main.add(this.pioche.remove(0));
+        if (!this.m_pioche.isEmpty()) {
+            this.m_main.add(this.m_pioche.removeFirst());
         }
     }
 
     public void ajouterOs(int quantite) {
         if (quantite > 0) {
-            this.reserveOs += quantite;
+            this.m_reserveOs += quantite;
         }
     }
 
-
     public String getNom() {
-        return this.nom;
+        return this.m_nom;
     }
 
     public List<Carte> getMain() {
-        return this.main;
+        return this.m_main;
     }
 
     public List<Carte> getPioche() {
-        return this.pioche;
+        return this.m_pioche;
     }
 
     public int getReserveOs() {
-        return this.reserveOs;
+        return this.m_reserveOs;
     }
 }

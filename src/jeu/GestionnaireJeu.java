@@ -1,5 +1,6 @@
 package jeu;
 import presentation.InterfaceConsole;
+import animaux.*;
 
 public class GestionnaireJeu {
 
@@ -20,11 +21,11 @@ public class GestionnaireJeu {
     public GestionnaireJeu()
     {
         m_score = 0;
-        m_humain = new Joueur();
+        m_humain = new Joueur("Joueur");
         m_ordinateur = new Joueur("Ordinateur");
         m_plateau = new Plateau();
-        m_numeroTour = 0;
-        m_numeroPartie = 0;
+        m_numeroTour = 1;
+        m_numeroPartie = 1;
         m_nbVictoire = 0;
     }
 
@@ -217,16 +218,21 @@ public class GestionnaireJeu {
 
     public Joueur getHumain()
     {
-        return m_humain;
+        return this.m_humain;
 
+    }
+
+    public Plateau getPlateau()
+    {
+        return this.m_plateau;
     }
 
     public Joueur getOrdinateur()
     {
-        return m_ordinateur;    }
+        return this.m_ordinateur;    }
 
     public int getnbVictoire ()
     {
-       return m_nbVictoire;
+        return this.m_nbVictoire;
     }
 }
