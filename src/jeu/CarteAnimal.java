@@ -14,6 +14,7 @@ public class CarteAnimal extends Carte {
         this.m_estVolant = volant;
     }
 
+    @Override
     public int getAttaque()
     {
         return this.m_attaque;
@@ -29,15 +30,13 @@ public class CarteAnimal extends Carte {
         return this.m_coutOs;
     }
 
+    @Override
     public boolean estVolant()
     {
         return this.m_estVolant;
     }
 
-    public void perdrePointsDeVie(int montant)
-    {
-        this.setPV(this.getPV()-montant);
-    }
+
 
 
 }

@@ -36,17 +36,30 @@ public class Plateau {
         return true;
     }
 
-    public boolean sacrifierCarte(int position) {
+    public boolean retirerCarte(boolean typePlayer, int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
 
-        if (this.ligneJoueur[position] == null) {
-            return false;
+        if(typePlayer)
+        {
+            if (this.ligneJoueur[position] == null) {
+                return false;
+            }
+
+            this.ligneJoueur[position] = null;
+            return true;
+        }
+        else
+        {
+            if (this.ligneAdversaire[position] == null) {
+                return false;
+            }
+
+            this.ligneAdversaire[position] = null;
+            return true;
         }
 
-        this.ligneJoueur[position] = null;
-        return true;
     }
 
     public void preparerAttaqueAdversaire(Carte carte, int position) {

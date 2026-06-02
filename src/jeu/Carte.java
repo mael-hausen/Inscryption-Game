@@ -24,7 +24,7 @@ public class Carte {
     }
 
     public void setPV(int pv) {
-        this.m_pv = this.m_pv - pv;
+        this.m_pv = pv;
     }
 
     public int getAttaque() {
@@ -33,5 +33,9 @@ public class Carte {
 
     public boolean estVolant() {
         return false;
+    }
+    public void perdrePointsDeVie(int montant)
+    {
+        this.setPV(this.getPV()-montant);
     }
 }

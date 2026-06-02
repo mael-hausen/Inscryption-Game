@@ -10,6 +10,12 @@ public class Joueur {
     private List<Carte> m_pioche;
     private int m_reserveOs;
 
+    public Joueur(String nom, List<Carte> p) {
+        this.m_nom = nom;
+        this.m_main = new ArrayList<>();
+        this.m_pioche = p;
+        this.m_reserveOs = 0;
+    }
     public Joueur(String nom) {
         this.m_nom = nom;
         this.m_main = new ArrayList<>();

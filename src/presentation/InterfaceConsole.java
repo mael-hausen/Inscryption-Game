@@ -101,4 +101,17 @@ public class InterfaceConsole {
 
     }
 
+    public static void afficherDegatsScore(Carte attaquant, int degats) {
+        System.out.println(" [ATTAQUE] " + attaquant.getNom() + " inflige " + degats + " point(s) de dégât directement au score !");
+    }
+
+    public static void afficherDegatsCarte(Carte attaquant, Carte cible, int degats) {
+        System.out.println("[COMBAT] " + attaquant.getNom() + " attaque " + cible.getNom() + " et lui inflige " + degats + " dégât(s).");
+        if (cible.getPV() <= 0) {
+            System.out.println("[MORT] " + cible.getNom() + " a été éliminé du plateau !");
+        } else {
+            System.out.println("[STATUT] " + cible.getNom() + " a maintenant " + cible.getPV() + " PV restants.");
+        }
+    }
+
 }

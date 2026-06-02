@@ -103,7 +103,7 @@ public class GestionnaireJeu {
             m_ordinateur.getPioche().add(new CarteCoyote());
         }
 
-        m_humain.melangerPioche();
+
 
         // --- Pioche SCRIPTÉE de l'ordinateur selon la manche ---
         if (m_numeroPartie == 1) {
@@ -197,7 +197,7 @@ public class GestionnaireJeu {
                     InterfaceConsole.afficherDegatsScore(carteAttaquante, carteAttaquante.getAttaque());
                 } else {
                     // Attaque sur la carte en face
-                    carteAdverse.setPV(carteAttaquante.getAttaque());
+                    carteAdverse.perdrePointsDeVie(carteAttaquante.getAttaque());
                     InterfaceConsole.afficherDegatsCarte(carteAttaquante, carteAdverse, carteAttaquante.getAttaque());
 
                     // Vérifier si la carte adverse est morte
