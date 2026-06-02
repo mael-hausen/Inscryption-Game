@@ -9,18 +9,13 @@ import jeu.Joueur;
 public class InterfaceConsole {
 //Cette classe comporte les différents affichage nécessaire a la partie
 
-
-    //public static void afficherPlateauEtMain(GestionnaireJeu jeu)
-    //{
-
-    //}
-    private Scanner scanner;
+    private static Scanner scanner;
 
     public InterfaceConsole() {
         this.scanner = new Scanner(System.in);
     }
 
-    public void afficherPlateauEtMain(GestionnaireJeu jeu) {
+    public static void afficherPlateauEtMain(GestionnaireJeu jeu) {
         Plateau plateau = jeu.getPlateau();
         Joueur humain = jeu.getHumain();
 
@@ -54,7 +49,7 @@ public class InterfaceConsole {
         System.out.println("=============================================================\n");
     }
 
-    public String recupererActionJoueur() {
+    public static String recupererActionJoueur() {
         System.out.println("Actions possibles : 'piocher', 'poser', 'sacrifier', 'passer'");
         System.out.print("Votre choix > ");
         String e = scanner.nextLine().trim().toLowerCase();
@@ -68,7 +63,7 @@ public class InterfaceConsole {
         return e;
     }
 
-    public void afficherErreur(String message)
+    public static void afficherErreur(String message)
     {
         System.out.println("ERREUR : " + message);
     }
@@ -80,7 +75,7 @@ public class InterfaceConsole {
         System.out.println("\n--------------------------------------------------------------------");
     }
 
-    public void afficherLignePlateau(Carte[] ligne) {
+    public static void afficherLignePlateau(Carte[] ligne) {
         for (int i = 0; i < 4; i++) {
             if (ligne[i] == null) {
                 System.out.print("[ Vide ] ");
@@ -91,7 +86,7 @@ public class InterfaceConsole {
         System.out.println();
     }
 
-    public void afficherDebutJeu()
+    public static void afficherDebutJeu()
     {
 
         System.out.println("\n\n\n--------------------------------------------------------------------");

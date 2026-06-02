@@ -55,7 +55,6 @@ public class GestionnaireJeu {
             boolean tourEnCours = true;
             while (tourEnCours) {
                 InterfaceConsole.afficherPlateauEtMain(this);
-
                 String action = InterfaceConsole.recupererActionJoueur();
 
                 if (action.equalsIgnoreCase("fin")) {
@@ -218,16 +217,21 @@ public class GestionnaireJeu {
 
     public Joueur getHumain()
     {
-        return m_humain;
+        return this.m_humain;
 
+    }
+
+    public Plateau getPlateau()
+    {
+        return this.m_plateau;
     }
 
     public Joueur getOrdinateur()
     {
-        return m_ordinateur;    }
+        return this.m_ordinateur;    }
 
     public int getnbVictoire ()
     {
-        return m_nbVictoire;
+        return this.m_nbVictoire;
     }
 }
