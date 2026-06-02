@@ -63,8 +63,7 @@ public class InterfaceConsole {
         return e;
     }
 
-    public static void afficherErreur(String message)
-    {
+    public static void afficherErreur(String message) {
         System.out.println("ERREUR : " + message);
     }
 
@@ -86,8 +85,7 @@ public class InterfaceConsole {
         System.out.println();
     }
 
-    public static void afficherDebutJeu()
-    {
+    public static void afficherDebutJeu() {
 
         System.out.println("\n\n\n--------------------------------------------------------------------");
         System.out.println("\n                      BIENVENUE DANS INSCRYPTION");
@@ -95,10 +93,12 @@ public class InterfaceConsole {
 
     }
 
-    public static void afficherFinJeu(int victoire){
+    public static void afficherFinJeu(int victoire) {
+
         System.out.println("\n\n\n--------------------------------------------------------------------");
-        System.out.println("                        JEU TERMINEE !");
-        System.out.println("\n          VOTRE SCORE : " +  victoire + " parties remportées.");
-        System.out.println("\n--------------------------------------------------------------------");
+        System.out.println("\n     JEU TERMINE !     Votre score : " + victoire + " remportées.");
+        System.out.println("\n\n\n---------------------------------------------------------------------");
+
     }
+
 }

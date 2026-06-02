@@ -44,4 +44,6 @@ public class Joueur {
     public int getReserveOs() {
         return this.m_reserveOs;
     }
+
+
 }

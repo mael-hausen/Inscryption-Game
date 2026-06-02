@@ -19,11 +19,19 @@ public class Carte {
         return this.m_pv;
     }
 
-    public Boolean estMorte() {
+    public boolean estMorte() {
         return this.m_pv == 0;
     }
 
     public void setPV(int pv) {
-        this.m_pv = this.m_pv + pv;
+        this.m_pv = this.m_pv - pv;
+    }
+
+    public int getAttaque() {
+        return 0;
+    }
+
+    public boolean estVolant() {
+        return false;
     }
 }
