@@ -2,6 +2,7 @@ package jeu;
 import presentation.InterfaceConsole;
 import animaux.*;
 
+
 public class GestionnaireJeu {
 
     //La classe GestionnaireJeu a pour but de gérer le système du jeu et des différentes parties.
@@ -123,7 +124,6 @@ public class GestionnaireJeu {
             for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteGrizzly()); }
         }
 
-        // L'ordinateur NE mélange PAS sa pioche pour respecter l'ordre d'insertion !
 
         // 4. Pioche de départ (4 cartes chacun)
         for (int i = 0; i < 4; i++) {
@@ -177,8 +177,37 @@ public class GestionnaireJeu {
 
     }
 
-    public void lancerAttaques(Joueur attaquand){
+    public void lancerAttaques(Joueur attaquant) {
+        boolean estHumain = (attaquant == m_humain);
 
+        for (int i = 0; i < 4; i++) {
+            // Récupérer la carte sur la ligne correspondante à l'attaquant
+            Carte carteAttaquante = m_plateau.getCarteAuPoste(estHumain, i);
+
+            if (carteAttaquante != null && carteAttaquante.getAttaque() > 0) {
+                Carte carteAdverse = m_plateau.getCarteAuPoste(!estHumain, i);
+
+                if (carteAttaquante.estVolant() || carteAdverse == null) {
+                    // Attaque directe au score
+                    if (estHumain) {
+                        m_score += carteAttaquante.getAttaque();
+                    } else {
+                        m_score -= carteAttaquante.getAttaque();
+                    }
+                    InterfaceConsole.afficherDegatsScore(carteAttaquante, carteAttaquante.getAttaque());
+                } else {
+                    // Attaque sur la carte en face
+                    carteAdverse.setPV(carteAttaquante.getAttaque());
+                    InterfaceConsole.afficherDegatsCarte(carteAttaquante, carteAdverse, carteAttaquante.getAttaque());
+
+                    // Vérifier si la carte adverse est morte
+                    if (carteAdverse.getPV() <= 0) {
+                        m_plateau.retirerCarte(!estHumain, i);
+                        // Ajouter un os au défenseur si besoin pour la suite !
+                    }
+                }
+            }
+        }
     }
 
     public boolean verifierFinDePartie(){

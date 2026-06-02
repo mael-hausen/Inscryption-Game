@@ -11,7 +11,7 @@ public class Plateau {
         this.lignePrevisionsAdversaire = new Carte[4];
     }
 
-    public Boolean poserCarteJoueur(Carte carte, int position) {
+    public boolean poserCarteJoueur(Carte carte, int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
@@ -24,7 +24,7 @@ public class Plateau {
         return true;
     }
 
-    public Boolean poserCarteAdversaire(Carte carte, int position) {
+    public boolean poserCarteAdversaire(Carte carte, int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
@@ -36,7 +36,7 @@ public class Plateau {
         return true;
     }
 
-    public Boolean sacrifierCarte(int position) {
+    public boolean sacrifierCarte(int position) {
         if (position < 0 || position >= 4) {
             return false;
         }
@@ -52,6 +52,19 @@ public class Plateau {
     public void preparerAttaqueAdversaire(Carte carte, int position) {
         if (position >= 0 && position < 4) {
             this.lignePrevisionsAdversaire[position] = carte;
+        }
+    }
+
+    public Carte getCarteAuPoste(boolean estJoueur, int position)
+    {
+        if (position < 0 || position >= 4) {
+            return null;
+        }
+
+        if (estJoueur) {
+            return this.ligneJoueur[position];
+        } else {
+            return this.ligneAdversaire[position];
         }
     }
 
