@@ -6,7 +6,7 @@ skinparam linetype ortho
 
 package jeu {
 
-    abstract class Carte {
+    abstract class Carte <<abstract>>{
         - nom : String
         - pv : Integer
         + Carte(nom : String, pv : Integer)
@@ -16,7 +16,7 @@ package jeu {
         + estMorte() : Boolean
     }
 
-    class CarteAnimal {
+    abstract class CarteAnimal <<abstract>>{
         - attaque : Integer
         - coutSang : Integer
         - coutOs : Integer
@@ -29,10 +29,10 @@ package jeu {
         + perdrePointsDeVie(montant : Integer)
     }
 
-    class CarteObstacle {
+    abstract class CarteObstacle <<abstract>> {
         + CarteObstacle(nom : String, pv : Integer)
     }
-
+package animaux {
     ' --- Les Animaux ---
     class CarteChat {
         + CarteChat()
@@ -64,7 +64,8 @@ package jeu {
     class CartePunaise {
         + CartePunaise()
     }
-
+}
+package Obstacles {
     ' --- Les Obstacles ---
     class CarteRocher {
         + CarteRocher()
@@ -72,7 +73,7 @@ package jeu {
     class CarteSapin {
         + CarteSapin()
     }
-
+}
     class Joueur {
         - nom : String
         - main : List<Carte>
@@ -106,12 +107,16 @@ package jeu {
         - ordinateur : Joueur
         - plateau : Plateau
         - numeroTour : Integer
+        - numeroPartie : Integer
+        - nbVictoire : Integer
         + GestionnaireJeu()
         + démarrerPartie()
         + jouerTourOrdinateur()
         + lancerAttaques() : String
         + verifierFinDePartie() : Boolean
         + getScore() : Integer
+        + getPlateau() : Plateau
+        + getHumain() : Joueur
     }
 }
 

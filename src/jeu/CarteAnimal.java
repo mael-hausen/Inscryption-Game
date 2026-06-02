@@ -1,6 +1,6 @@
 package jeu;
 
-public class CarteAnimal extends Carte{
+public class CarteAnimal extends Carte {
     private Integer m_attaque;
     private Integer m_coutSang;
     private Integer m_coutOs;
@@ -29,7 +29,7 @@ public class CarteAnimal extends Carte{
         return this.m_coutOs;
     }
 
-    public Boolean getEstVolant()
+    public Boolean estVolant()
     {
         return this.m_estVolant;
     }
