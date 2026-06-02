@@ -27,7 +27,7 @@ public class InterfaceConsole {
         System.out.print("PRÉVISIONS ADVERSAIRE : ");
         afficherLignePlateau(plateau.getLignePrevisionsAdversaire());
 
-        System.out.print("PLATEAU ADVERSAIRE   : ");
+        System.out.print("PLATEAU ADVERSAIRE   :  ");
         afficherLignePlateau(plateau.getLigneAdversaire());
 
         System.out.println("                        ---------------------");
