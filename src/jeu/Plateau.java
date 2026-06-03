@@ -71,6 +71,8 @@ public class Plateau {
         }
     }
 
+
+
     public void traiterActionPlacement(String action, Joueur joueur) {
         // Découpe la commande par les espaces
         String[] parties = action.split("\\s+");
