@@ -63,7 +63,7 @@ public class GestionnaireJeu {
                     tourEnCours = false;
                 }
                 else if (action.startsWith("placer")) {
-                    traiterActionPlacement(action,m_humain);
+                    m_plateau.traiterActionPlacement(action,m_humain);
                 }
                 else {
                     InterfaceConsole.afficherErreur("Commande inconnue. Utilisez [placer <num> <pos>] ou [fin]");
@@ -86,24 +86,14 @@ public class GestionnaireJeu {
         m_score = 0;
         m_numeroTour = 0;
 
-        m_humain.getMain().clear();
-        m_humain.getPioche().clear();
         m_ordinateur.getMain().clear();
         m_ordinateur.getPioche().clear();
 
-        for (int i = 0; i < 10; i++) {
-            m_humain.getPioche().add(new CarteEcureuil());
-        }
-        for (int i = 0; i < 4; i++) {
-            m_humain.getPioche().add(new CarteHermine());
-        }
-        m_humain.getPioche().add(new CarteLouveteau());
 
         for (int i = 0; i < 15; i++) {
             m_ordinateur.getPioche().add(new CarteCoyote());
         }
 
-        m_humain.melangerPioche();
 
         // --- Pioche SCRIPTÉE de l'ordinateur selon la manche ---
         if (m_numeroPartie == 1) {

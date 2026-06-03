@@ -71,31 +71,7 @@ public class Plateau {
         }
     }
 
-    public boolean retirerCarte(boolean typePlayer, int position) {
-        if (position < 0 || position >= 4) {
-            return false;
-        }
 
-        if(typePlayer)
-        {
-            if (this.ligneJoueur[position] == null) {
-                return false;
-            }
-
-            this.ligneJoueur[position] = null;
-            return true;
-        }
-        else
-        {
-            if (this.ligneAdversaire[position] == null) {
-                return false;
-            }
-
-            this.ligneAdversaire[position] = null;
-            return true;
-        }
-
-    }
 
     public void traiterActionPlacement(String action, Joueur joueur) {
         // Découpe la commande par les espaces
