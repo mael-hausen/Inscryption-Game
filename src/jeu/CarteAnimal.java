@@ -33,8 +33,4 @@ public class CarteAnimal extends Carte {
     public boolean estVolant() {
         return this.m_estVolant;
     }
-
-    public void perdrePointsDeVie(int montant) {
-        this.setPV(this.getPV() - montant);
-    }
 }
