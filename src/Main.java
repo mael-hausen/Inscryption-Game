@@ -1,4 +1,5 @@
 import jeu.Carte;
+import jeu.GestionnaireJeu;
 import jeu.Joueur;
 import animaux.*;
 
@@ -26,7 +27,8 @@ public class Main
 
         Joueur player = new Joueur("Player 1",P1);
 
-        
+        GestionnaireJeu g1 = new GestionnaireJeu(player);
+        g1.demarrerJeu();
 
     }
 }

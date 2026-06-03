@@ -19,10 +19,10 @@ public class GestionnaireJeu {
 
 
     //Méthodes
-    public GestionnaireJeu()
+    public GestionnaireJeu(Joueur joueur)
     {
         m_score = 0;
-        m_humain = new Joueur("Joueur");
+        m_humain = joueur;
         m_ordinateur = new Joueur("Ordinateur");
         m_plateau = new Plateau();
         m_numeroTour = 1;
