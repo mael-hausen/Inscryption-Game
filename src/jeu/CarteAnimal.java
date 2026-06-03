@@ -7,7 +7,7 @@ public class CarteAnimal extends Carte {
     private boolean m_estVolant;
 
     public CarteAnimal(String nom, int pv, int att, int sang, int os, boolean volant) {
-        super(nom,pv);
+        super(nom, pv);
         this.m_attaque = att;
         this.m_coutSang = sang;
         this.m_coutOs = os;
@@ -15,28 +15,26 @@ public class CarteAnimal extends Carte {
     }
 
     @Override
-    public int getAttaque()
-    {
+    public int getAttaque() {
         return this.m_attaque;
     }
 
-    public int getCoutSang()
-    {
+    @Override
+    public int getCoutSang() {
         return this.m_coutSang;
     }
 
-    public int getCoutOs()
-    {
+    @Override
+    public int getCoutOs() {
         return this.m_coutOs;
     }
 
     @Override
-    public boolean estVolant()
-    {
+    public boolean estVolant() {
         return this.m_estVolant;
     }
 
-
-
-
+    public void perdrePointsDeVie(int montant) {
+        this.setPV(this.getPV() - montant);
+    }
 }

@@ -20,7 +20,7 @@ public class Carte {
     }
 
     public boolean estMorte() {
-        return this.m_pv == 0;
+        return this.m_pv <= 0;
     }
 
     public void setPV(int pv) {
@@ -37,5 +37,14 @@ public class Carte {
     public void perdrePointsDeVie(int montant)
     {
         this.setPV(this.getPV()-montant);
+    }
+}
+
+    public int getCoutSang() {
+        return 0;
+    }
+
+    public int getCoutOs() {
+        return 0;
     }
 }

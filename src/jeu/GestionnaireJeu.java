@@ -63,7 +63,7 @@ public class GestionnaireJeu {
                     tourEnCours = false;
                 }
                 else if (action.startsWith("placer")) {
-                    traiterActionPlacement(action);
+                    traiterActionPlacement(action,m_humain);
                 }
                 else {
                     InterfaceConsole.afficherErreur("Commande inconnue. Utilisez [placer <num> <pos>] ou [fin]");
@@ -103,7 +103,7 @@ public class GestionnaireJeu {
             m_ordinateur.getPioche().add(new CarteCoyote());
         }
 
-
+        m_humain.melangerPioche();
 
         // --- Pioche SCRIPTÉE de l'ordinateur selon la manche ---
         if (m_numeroPartie == 1) {
