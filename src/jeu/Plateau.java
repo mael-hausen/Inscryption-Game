@@ -98,12 +98,12 @@ public class Plateau {
             int indexCarte = Integer.parseInt(parties[1]) - 1;
 
             // Récupération de la position (ex : B1 -> 1)
-            String posString = parties[2].replaceAll("[^0-9]", "");
-            if (posString.isEmpty()) {
+            String position = parties[2].replaceAll("[^0-9]", "");
+            if (position.isEmpty()) {
                 presentation.InterfaceConsole.afficherErreur("Position invalide. Utilisez B1, B2, B3 ou B4.");
                 return;
             }
-            int positionPlateau = Integer.parseInt(posString) - 1; // Index 0 à 3
+            int positionPlateau = Integer.parseInt(position) - 1; // Index 0 à 3
 
             List<Carte> mainJoueur = joueur.getMain();
             if (indexCarte < 0 || indexCarte >= mainJoueur.size()) {
