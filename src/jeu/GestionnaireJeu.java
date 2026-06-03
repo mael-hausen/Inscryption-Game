@@ -63,7 +63,7 @@ public class GestionnaireJeu {
                     tourEnCours = false;
                 }
                 else if (action.startsWith("placer")) {
-                    traiterActionPlacement(action);
+                    traiterActionPlacement(action,m_humain);
                 }
                 else {
                     InterfaceConsole.afficherErreur("Commande inconnue. Utilisez [placer <num> <pos>] ou [fin]");
@@ -197,7 +197,7 @@ public class GestionnaireJeu {
                     InterfaceConsole.afficherDegatsScore(carteAttaquante, carteAttaquante.getAttaque());
                 } else {
                     // Attaque sur la carte en face
-                    carteAdverse.setPV(carteAttaquante.getAttaque());
+                    carteAdverse.perdrePointDeVie(carteAttaquante.getAttaque());
                     InterfaceConsole.afficherDegatsCarte(carteAttaquante, carteAdverse, carteAttaquante.getAttaque());
 
                     // Vérifier si la carte adverse est morte

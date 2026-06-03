@@ -4,14 +4,12 @@ public class Carte {
     private final String m_nom;
     private int m_pv;
 
-    public Carte(String nom, int pv)
-    {
+    public Carte(String nom, int pv) {
         this.m_nom = nom;
         this.m_pv = pv;
     }
 
-    public String getNom()
-    {
+    public String getNom() {
         return this.m_nom;
     }
 
@@ -20,11 +18,11 @@ public class Carte {
     }
 
     public boolean estMorte() {
-        return this.m_pv == 0;
+        return this.m_pv <= 0;
     }
 
     public void setPV(int pv) {
-        this.m_pv = this.m_pv - pv;
+        this.m_pv = pv;
     }
 
     public int getAttaque() {
@@ -33,5 +31,13 @@ public class Carte {
 
     public boolean estVolant() {
         return false;
+    }
+
+    public int getCoutSang() {
+        return 0;
+    }
+
+    public int getCoutOs() {
+        return 0;
     }
 }
