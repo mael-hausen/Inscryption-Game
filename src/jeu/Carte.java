@@ -38,7 +38,6 @@ public class Carte {
     {
         this.setPV(this.getPV()-montant);
     }
-}
 
     public int getCoutSang() {
         return 0;
@@ -48,3 +47,5 @@ public class Carte {
         return 0;
     }
 }
+
+
