@@ -1,3 +1,7 @@
+import jeu.Carte;
+import jeu.Joueur;
+
+import java.util.List;
 
 public class Main
 {
@@ -5,6 +9,11 @@ public class Main
     {
 
         System.out.println("Another challenger... It has been ages.");
+
+
+        List<Carte> P1 = [];
+
+        Joueur player = Joueur("Player 1",P1);
     }
 }
 
