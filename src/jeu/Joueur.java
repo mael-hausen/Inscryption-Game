@@ -73,4 +73,8 @@ public class Joueur {
     public void reinitialiserSang() {
         this.m_sangTour = 0;
     }
+
+    public void reinitialiserOs() {
+        this.m_reserveOs = 0;
+    }
 }

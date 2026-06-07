@@ -14,14 +14,15 @@ public class GestionnaireJeu {
 
     //attributs
     private int m_score;
-    private Joueur m_humain;
-    private Joueur m_ordinateur;
-    private Plateau m_plateau;
+    private final Joueur m_humain;
+    private final Joueur m_ordinateur;
+    private final Plateau m_plateau;
     private int m_numeroTour;
     private int m_numeroPartie;
     private int m_nbVictoire;
-    private final java.util.List<Carte> m_cartesBonus = new java.util.ArrayList<>();
+    private final List<Carte> m_cartesBonus = new ArrayList<>();
     private String m_carteSacrifieeNom = null;
+    private String m_carteReceptriceNom = null;
 
     //Méthodes
     public GestionnaireJeu(Joueur joueur)
@@ -110,30 +111,47 @@ public class GestionnaireJeu {
             m_numeroTour++;
         }
         InterfaceConsole.afficherFinManche(m_score, m_numeroPartie);
+
         if (m_numeroPartie == 2) {
             proposerChoixCarteBonus();
-            List<Carte> collectionDeck = new ArrayList<>();
-            for (int i = 0; i < 8; i++) { collectionDeck.add(new CarteEcureuil()); }
-            collectionDeck.add(new CarteLouveteau());
-            collectionDeck.add(new CartePunaise());
-            collectionDeck.add(new CartePorcEpic());
-            collectionDeck.add(new CarteVipere());
-            collectionDeck.add(new CarteElan());
-            collectionDeck.add(new CarteChat());
-            collectionDeck.add(new CarteHermine());
 
-            // On y ajoute la carte bonus choisie juste avant
-            for (Carte carteBonus : m_cartesBonus) {
-                collectionDeck.add(carteBonus);
+            List<Carte> cartesDisponibles = new ArrayList<>();
+            for (int i = 0; i < 8; i++) { cartesDisponibles.add(new CarteEcureuil()); }
+            cartesDisponibles.add(new CarteLouveteau());
+            cartesDisponibles.add(new CartePunaise());
+            cartesDisponibles.add(new CartePorcEpic());
+            cartesDisponibles.add(new CarteVipere());
+            cartesDisponibles.add(new CarteElan());
+            cartesDisponibles.add(new CarteChat());
+            cartesDisponibles.add(new CarteHermine());
+            for (Carte cb : m_cartesBonus) {
+                cartesDisponibles.add(cb);
+            }
+            String[] outNomSacrifie = new String[1];
+            Carte carteAmelioree = GestionnairePouvoirs.appliquerPierreSacrifice(cartesDisponibles, outNomSacrifie);
+
+            if (outNomSacrifie[0] != null) {
+                this.m_carteSacrifieeNom = outNomSacrifie[0];
             }
 
-            // On appelle la pierre en lui passant la collection complète
-            String[] outNomSacrifie = new String[1];
-            Carte carteAmelioree = GestionnairePouvoirs.appliquerPierreSacrifice(collectionDeck, outNomSacrifie);
-
             if (carteAmelioree != null) {
-                this.m_carteSacrifieeNom = outNomSacrifie[0]; // On retient le nom de la carte détruite
-                m_cartesBonus.add(carteAmelioree);            // On injecte la version modifiée
+                this.m_carteReceptriceNom = carteAmelioree.getNom();
+
+                for (int i = 0; i < m_cartesBonus.size(); i++) {
+                    if (m_cartesBonus.get(i).getNom().equals(m_carteSacrifieeNom)) {
+                        m_cartesBonus.remove(i);
+                        break;
+                    }
+                }
+
+                for (int i = 0; i < m_cartesBonus.size(); i++) {
+                    if (m_cartesBonus.get(i).getNom().equals(carteAmelioree.getNom())) {
+                        m_cartesBonus.remove(i);
+                        break;
+                    }
+                }
+
+                m_cartesBonus.add(carteAmelioree);
             }
         }
         m_numeroPartie++;
@@ -143,7 +161,7 @@ public class GestionnaireJeu {
     private void initialiserPartie() {
         m_score = 0;
         m_numeroTour = 0;
-
+        m_humain.reinitialiserOs();
 
         for (int i = 0; i < 4; i++) {
             m_plateau.getLigneJoueur()[i] = null;
@@ -151,64 +169,99 @@ public class GestionnaireJeu {
             m_plateau.getLignePrevisionsAdversaire()[i] = null;
         }
 
-
         m_humain.getMain().clear();
         m_humain.getPioche().clear();
 
-        for (int i = 0; i < 8; i++) { m_humain.getPioche().add(new CarteEcureuil()); }
+        // 1. Les Écureuils de base
+        int nbEcureuils = 8;
+        if ("Écureuil".equals(m_carteReceptriceNom) || "Écureuil".equals(m_carteSacrifieeNom)) {
+            nbEcureuils = 7;
+        }
+        for (int i = 0; i < nbEcureuils; i++) {
+            m_humain.getPioche().add(new CarteEcureuil());
+        }
 
-        if (!"Louveteau".equals(m_carteSacrifieeNom)) m_humain.getPioche().add(new CarteLouveteau());
-        if (!"Punaise".equals(m_carteSacrifieeNom))   m_humain.getPioche().add(new CartePunaise());
-        if (!"PorcEpic".equals(m_carteSacrifieeNom))   m_humain.getPioche().add(new CartePorcEpic());
-        if (!"Vipere".equals(m_carteSacrifieeNom))    m_humain.getPioche().add(new CarteVipere());
-        if (!"Elan".equals(m_carteSacrifieeNom))      m_humain.getPioche().add(new CarteElan());
-        if (!"Chat".equals(m_carteSacrifieeNom))      m_humain.getPioche().add(new CarteChat());
-        if (!"Hermine".equals(m_carteSacrifieeNom))   m_humain.getPioche().add(new CarteHermine());
+        // 2. Ajout des cartes de base
+        if (!"Louveteau".equals(m_carteSacrifieeNom) && !contientCarteBonus("Louveteau") && !"Louveteau".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CarteLouveteau());
+        }
+        if (!"Punaise".equals(m_carteSacrifieeNom) && !contientCarteBonus("Punaise") && !"Punaise".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CartePunaise());
+        }
+        if (!"PorcEpic".equals(m_carteSacrifieeNom) && !contientCarteBonus("PorcEpic") && !"PorcEpic".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CartePorcEpic());
+        }
+        if (!"Vipère".equals(m_carteSacrifieeNom) && !contientCarteBonus("Vipère") && !"Vipère".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CarteVipere());
+        }
+        if (!"Élan".equals(m_carteSacrifieeNom) && !contientCarteBonus("Élan") && !"Élan".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CarteElan());
+        }
+        if (!"Chat".equals(m_carteSacrifieeNom) && !contientCarteBonus("Chat") && !"Chat".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CarteChat());
+        }
+        if (!"Hermine".equals(m_carteSacrifieeNom) && !contientCarteBonus("Hermine") && !"Hermine".equals(m_carteReceptriceNom)) {
+            m_humain.getPioche().add(new CarteHermine());
+        }
 
+        // 3. Ajout des cartes bonus (dont la carte améliorée)
         for (Carte carteBonus : m_cartesBonus) {
-            if (!carteBonus.getNom().equals(m_carteSacrifieeNom)) {
-                m_humain.getPioche().add(carteBonus);
-            }
+            m_humain.getPioche().add(carteBonus);
         }
 
         m_humain.melangerPioche();
 
-
         m_ordinateur.getMain().clear();
         m_ordinateur.getPioche().clear();
 
-        // Pioche de l'ordinateur selon la manche
+        // Configuration de la pioche de l'ordinateur selon la manche
         if (m_numeroPartie == 1) {
-            // Manche 1 : Facile (que des Coyotes et des Moineaux)
-            for (int i = 0; i < 8; i++) { m_ordinateur.getPioche().add(new CarteCoyote()); }
-            for (int i = 0; i < 7; i++) { m_ordinateur.getPioche().add(new CarteMoineau()); }
+            for (int i = 0; i < 8; i++) {
+                m_ordinateur.getPioche().add(new CarteCoyote());
+            }
+            for (int i = 0; i < 7; i++) {
+                m_ordinateur.getPioche().add(new CarteMoineau());
+            }
         }
         else if (m_numeroPartie == 2) {
-            // Manche 2 : Intermédiaire (Introduction du Loup et de la Punaise)
-            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteCoyote()); }
-            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CartePunaise()); }
-            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteLoup()); }
+            for (int i = 0; i < 5; i++) {
+                m_ordinateur.getPioche().add(new CarteCoyote());
+            }
+            for (int i = 0; i < 5; i++) {
+                m_ordinateur.getPioche().add(new CartePunaise());
+            }
+            for (int i = 0; i < 5; i++) {
+                m_ordinateur.getPioche().add(new CarteLoup());
+            }
         }
         else {
-            // Manche 3 : Le boss final (Grizzlys et Corbeaux)
-            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteCorbeau()); }
-            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteLoup()); }
-            for (int i = 0; i < 5; i++) { m_ordinateur.getPioche().add(new CarteGrizzly()); }
+            for (int i = 0; i < 5; i++) {
+                m_ordinateur.getPioche().add(new CarteCorbeau());
+            }
+            for (int i = 0; i < 5; i++) {
+                m_ordinateur.getPioche().add(new CarteLoup());
+            }
+            for (int i = 0; i < 5; i++) {
+                m_ordinateur.getPioche().add(new CarteGrizzly());
+            }
         }
 
-
-        // Un rocher bloque la case index 1 (B2) du joueur
         m_plateau.getLigneJoueur()[1] = new CarteRocher();
-
-        // Un sapin bloque la case index 3 (A4) de l'ordinateur
         m_plateau.getLigneAdversaire()[3] = new CarteSapin();
-
-
 
         for (int i = 0; i < 4; i++) {
             m_humain.piocherCarte();
             m_ordinateur.piocherCarte();
         }
+    }
+
+    private boolean contientCarteBonus(String nom) {
+        for (Carte c : m_cartesBonus) {
+            if (c.getNom().equals(nom)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void prevoirProchainCoupOrdinateur() {

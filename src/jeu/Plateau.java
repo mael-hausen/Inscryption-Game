@@ -132,9 +132,7 @@ public class Plateau {
 
         try {
             String positionStr = parties[1];
-
             String numPosition = positionStr.substring(1);
-
             int index = Integer.parseInt(numPosition) - 1;
 
             Carte carteASacrifier = this.getCarteAuPoste(true, index);
@@ -148,11 +146,16 @@ public class Plateau {
                 return;
             }
 
-            this.retirerCarte(true, index);
-            joueur.ajouterSang(1);
-            joueur.ajouterOs(1);
-
-            System.out.println("[SACRIFICE] " + carteASacrifier.getNom() + " a été sacrifié ! (+1 Sang, +1 Os)");
+            if ("Nombreuses Vies".equals(carteASacrifier.getPouvoir())) {
+                System.out.println("[POUVOIR] Le Chat miaule... Son pouvoir 'Nombreuses Vies' lui permet de survivre au sacrifice !");
+                joueur.ajouterSang(1);
+                System.out.println("[SACRIFICE] " + carteASacrifier.getNom() + " a été sacrifié ! (+1 Sang)");
+            } else {
+                this.retirerCarte(true, index);
+                joueur.ajouterSang(1);
+                joueur.ajouterOs(1);
+                System.out.println("[SACRIFICE] " + carteASacrifier.getNom() + " a été sacrifié ! (+1 Sang, +1 Os)");
+            }
 
         } catch (Exception e) {
             presentation.InterfaceConsole.afficherErreur("Commande invalide. Exemple correct : sacrifier B1");

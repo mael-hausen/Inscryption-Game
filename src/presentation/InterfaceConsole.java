@@ -24,8 +24,8 @@ public class InterfaceConsole {
         Plateau plateau = jeu.getPlateau();
         Joueur humain = jeu.getHumain();
 
-        // Modification ici : Ajout de la manche actuelle sur 3
-        System.out.println("\n=================== INSCRIPTION (PHASE 1) ===================");
+
+        System.out.println("\n======================= INSCRYPTION =========================");
         System.out.println("Manche : " + jeu.getNumeroPartie() + " / 3 | Score Balance : " + jeu.getScore() + " | Tour : " + (jeu.getNumeroTour()+1));
         System.out.println("Ressources   : Sang disponible : " + humain.getSangTour() + " | Os en reserve : " + humain.getReserveOs());
         System.out.println("=============================================================");
@@ -260,9 +260,7 @@ public class InterfaceConsole {
         System.out.println("\n[ABANDON] Vous jetez l'éponge durant la manche... L'adversaire sourit dans l'ombre.");
     }
 
-    public static void piocheVideAffichage(){
-        System.out.println("\n[FIN DE PARTIE] Votre pioche est completement vide ! Vous n'avez plus d'animaux a invoquer...");
-    }
+
 
     public static void piocherCarteAffichage(){
         System.out.println("[PIOCHE] Vous avez pioché une carte.");
@@ -307,20 +305,24 @@ public class InterfaceConsole {
         System.out.println("=============================================================");
         if (main.isEmpty()) return -1;
 
-        System.out.println("Choisissez une carte de votre main à DÉTRUIRE pour extraire son pouvoir :");
+        System.out.println("Choisissez une carte de votre pioche à DÉTRUIRE pour extraire son pouvoir :");
         for (int i = 0; i < main.size(); i++) {
             System.out.println((i + 1) + " - " + main.get(i).getNom() + " [Pouvoir: " + main.get(i).getPouvoir() + "]");
         }
         int idx = -1;
         while (idx < 0 || idx >= main.size()) {
             System.out.print("Numéro de la carte à sacrifier : ");
-            try { idx = Integer.parseInt(scanner.nextLine().trim()) - 1; } catch (Exception e) {}
+            try
+            {
+                idx = Integer.parseInt(scanner.nextLine().trim()) - 1;
+            }
+            catch (Exception e) {}
         }
         return idx;
     }
 
     public static int choisirCarteReceptricePierre(List<Carte> main, String pouvoirExtrait) {
-        System.out.println("\nPouvoir extrait : ★ " + pouvoirExtrait + " ★");
+        System.out.println("\nPouvoir extrait :  " + pouvoirExtrait + " ");
         System.out.println("Choisissez une carte de votre main qui va RECEVOIR ce pouvoir :");
         for (int i = 0; i < main.size(); i++) {
             System.out.println((i + 1) + " - " + main.get(i).getNom() + " [Pouvoir actuel: " + main.get(i).getPouvoir() + "]");

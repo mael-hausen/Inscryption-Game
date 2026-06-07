@@ -3,6 +3,7 @@ package jeu;
 public class Carte {
     private final String m_nom;
     private int m_pv;
+    private String m_pouvoir = "Aucun";
 
     public Carte(String nom, int pv)
     {
@@ -48,7 +49,7 @@ public class Carte {
     }
 
     public String getPouvoir() {
-        return this.getPouvoir();
+        return this.m_pouvoir;
     }
 
     // Pour la croissance du Louveteau
@@ -61,6 +62,7 @@ public class Carte {
 
 
     public void setPouvoir(String pouvoir) {
+        this.m_pouvoir = pouvoir;
     }
 }
 

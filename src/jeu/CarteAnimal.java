@@ -6,7 +6,6 @@ public class CarteAnimal extends Carte {
     private int m_coutOs;
     private boolean m_estVolant;
 
-    protected String pouvoir = "Aucun";
     protected int toursSurTerrain = 0;
 
     public CarteAnimal(String nom, int pv, int att, int sang, int os, boolean volant) {
@@ -37,16 +36,6 @@ public class CarteAnimal extends Carte {
         return this.m_estVolant;
     }
 
-    @Override
-    public String getPouvoir() {
-        return this.pouvoir;
-    }
-
-
-    public void setPouvoir(String pouvoir)
-    {
-        this.pouvoir = pouvoir;
-    }
 
     public int getToursSurTerrain()
     {

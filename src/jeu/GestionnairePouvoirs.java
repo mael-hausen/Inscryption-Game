@@ -36,20 +36,24 @@ public class GestionnairePouvoirs {
         }
     }
 
-    // Déplacement automatique du Coureur après sa phase de combat
+    // Déplacement automatique du Coureur
     public static void appliquerCoureurs(boolean estHumain, Plateau plateau) {
+        Carte[] ligne = estHumain ? plateau.getLigneJoueur() : plateau.getLigneAdversaire();
+        boolean[] dejaDéplacé = new boolean[4];
+
         for (int i = 3; i >= 0; i--) {
             Carte c = plateau.getCarteAuPoste(estHumain, i);
-            if (c != null && "Coureur".equals(c.getPouvoir())) {
-                Carte[] ligne = estHumain ? plateau.getLigneJoueur() : plateau.getLigneAdversaire();
+            if (c != null && "Coureur".equals(c.getPouvoir()) && !dejaDéplacé[i]) {
 
-                if (i + 1 < 4 && ligne[i + 1] == null) { // Droite libre
+                if (i + 1 < 4 && ligne[i + 1] == null) {
                     ligne[i + 1] = c;
                     ligne[i] = null;
+                    dejaDéplacé[i + 1] = true;
                     InterfaceConsole.afficherPouvoirCoureur(c.getNom(), "droite");
-                } else if (i - 1 >= 0 && ligne[i - 1] == null) { // Gauche libre
+                } else if (i - 1 >= 0 && ligne[i - 1] == null) {
                     ligne[i - 1] = c;
                     ligne[i] = null;
+                    dejaDéplacé[i - 1] = true;
                     InterfaceConsole.afficherPouvoirCoureur(c.getNom(), "gauche");
                 }
             }
