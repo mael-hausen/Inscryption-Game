@@ -1,6 +1,8 @@
 package jeu;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 public class Joueur {
@@ -9,18 +11,23 @@ public class Joueur {
     private List<Carte> m_main;
     private List<Carte> m_pioche;
     private int m_reserveOs;
+    private int m_sangTour;
+
 
     public Joueur(String nom, List<Carte> p) {
         this.m_nom = nom;
         this.m_main = new ArrayList<>();
         this.m_pioche = p;
         this.m_reserveOs = 0;
+        this.m_sangTour = 0;
     }
     public Joueur(String nom) {
         this.m_nom = nom;
         this.m_main = new ArrayList<>();
         this.m_pioche = new ArrayList<>();
         this.m_reserveOs = 0;
+        this.m_sangTour = 0;
+
     }
 
     public void piocherCarte() {
@@ -30,9 +37,12 @@ public class Joueur {
     }
 
     public void ajouterOs(int quantite) {
-        if (quantite > 0) {
-            this.m_reserveOs += quantite;
-        }
+        this.m_reserveOs += quantite;
+    }
+
+    public void melangerPioche()
+    {
+        Collections.shuffle(m_pioche);
     }
 
     public String getNom() {
@@ -52,4 +62,15 @@ public class Joueur {
     }
 
 
+    public int getSangTour() {
+        return this.m_sangTour;
+    }
+
+    public void ajouterSang(int quantite) {
+        this.m_sangTour += quantite;
+    }
+
+    public void reinitialiserSang() {
+        this.m_sangTour = 0;
+    }
 }

@@ -1,6 +1,10 @@
 package jeu;
+import obstacles.*;
 import presentation.InterfaceConsole;
 import animaux.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class GestionnaireJeu {
@@ -16,7 +20,8 @@ public class GestionnaireJeu {
     private int m_numeroTour;
     private int m_numeroPartie;
     private int m_nbVictoire;
-
+    private final java.util.List<Carte> m_cartesBonus = new java.util.ArrayList<>();
+    private String m_carteSacrifieeNom = null;
 
     //Méthodes
     public GestionnaireJeu(Joueur joueur)
@@ -25,12 +30,13 @@ public class GestionnaireJeu {
         m_humain = joueur;
         m_ordinateur = new Joueur("Ordinateur");
         m_plateau = new Plateau();
-        m_numeroTour = 1;
+        m_numeroTour = 0;
         m_numeroPartie = 1;
         m_nbVictoire = 0;
     }
 
     public void demarrerJeu(){
+        InterfaceConsole.afficherDebutJeu();
         while(!this.verifierFinDuJeu()){
             demarrerPartie();
         }
@@ -38,21 +44,22 @@ public class GestionnaireJeu {
     }
 
     public void demarrerPartie() {
-        m_numeroPartie++;
+
         initialiserPartie();
 
         InterfaceConsole.afficherNvPartie();
 
         while (!verifierFinDePartie()) {
-            m_numeroTour++;
 
-            // DEBUT DU TOUR
-            // L'ordinateur affiche ses prévisions (ce qu'il va jouer au prochain tour)
             prevoirProchainCoupOrdinateur();
-            // Le joueur pioche sa carte du tour
-            m_humain.piocherCarte();
 
-            // TOUR DE TABLE DU JOUEUR
+            GestionnairePouvoirs.appliquerCroissance(m_plateau);
+
+            m_humain.reinitialiserSang();
+
+
+            boolean aPiocheCeTour = false;
+
             boolean tourEnCours = true;
             while (tourEnCours) {
                 InterfaceConsole.afficherPlateauEtMain(this);
@@ -62,11 +69,30 @@ public class GestionnaireJeu {
                 if (action.equalsIgnoreCase("fin")) {
                     tourEnCours = false;
                 }
+                else if (action.trim().equalsIgnoreCase("abandonner")) {
+                    InterfaceConsole.abandonAffichage();
+                    m_score = -5;
+                    tourEnCours = false;
+                }
+
+                else if (action.equalsIgnoreCase("piocher")) {
+                    if (aPiocheCeTour) {
+                        InterfaceConsole.afficherErreur("Vous avez déjà pioché une carte ce tour-ci !");
+
+                    } else {
+                        m_humain.piocherCarte();
+                        aPiocheCeTour = true;
+                        InterfaceConsole.piocherCarteAffichage();
+                    }
+                }
                 else if (action.startsWith("placer")) {
-                    m_plateau.traiterActionPlacement(action,m_humain);
+                    m_plateau.traiterActionPlacement(action, m_humain);
+                }
+                else if (action.startsWith("sacrifier")) {
+                    m_plateau.traiterActionSacrifice(action, m_humain);
                 }
                 else {
-                    InterfaceConsole.afficherErreur("Commande inconnue. Utilisez [placer <num> <pos>] ou [fin]");
+                    InterfaceConsole.afficherErreur("Commande inconnue. Utilisez 'piocher', 'placer', 'sacrifier' ou 'fin'.");
                 }
             }
 
@@ -74,28 +100,84 @@ public class GestionnaireJeu {
             lancerAttaques(m_humain);
             if (verifierFinDePartie()) break;
 
+
             // TOUR DE L'ORDINATEUR
             jouerTourOrdinateur();
 
             // PHASE D'ATTAQUE DE L'ORDINATEUR
             lancerAttaques(m_ordinateur);
+
+            m_numeroTour++;
         }
+        InterfaceConsole.afficherFinManche(m_score, m_numeroPartie);
+        if (m_numeroPartie == 2) {
+            proposerChoixCarteBonus();
+            List<Carte> collectionDeck = new ArrayList<>();
+            for (int i = 0; i < 8; i++) { collectionDeck.add(new CarteEcureuil()); }
+            collectionDeck.add(new CarteLouveteau());
+            collectionDeck.add(new CartePunaise());
+            collectionDeck.add(new CartePorcEpic());
+            collectionDeck.add(new CarteVipere());
+            collectionDeck.add(new CarteElan());
+            collectionDeck.add(new CarteChat());
+            collectionDeck.add(new CarteHermine());
+
+            // On y ajoute la carte bonus choisie juste avant
+            for (Carte carteBonus : m_cartesBonus) {
+                collectionDeck.add(carteBonus);
+            }
+
+            // On appelle la pierre en lui passant la collection complète
+            String[] outNomSacrifie = new String[1];
+            Carte carteAmelioree = GestionnairePouvoirs.appliquerPierreSacrifice(collectionDeck, outNomSacrifie);
+
+            if (carteAmelioree != null) {
+                this.m_carteSacrifieeNom = outNomSacrifie[0]; // On retient le nom de la carte détruite
+                m_cartesBonus.add(carteAmelioree);            // On injecte la version modifiée
+            }
+        }
+        m_numeroPartie++;
+
     }
 
     private void initialiserPartie() {
         m_score = 0;
         m_numeroTour = 0;
 
-        m_ordinateur.getMain().clear();
-        m_ordinateur.getPioche().clear();
 
-
-        for (int i = 0; i < 15; i++) {
-            m_ordinateur.getPioche().add(new CarteCoyote());
+        for (int i = 0; i < 4; i++) {
+            m_plateau.getLigneJoueur()[i] = null;
+            m_plateau.getLigneAdversaire()[i] = null;
+            m_plateau.getLignePrevisionsAdversaire()[i] = null;
         }
 
 
-        // --- Pioche SCRIPTÉE de l'ordinateur selon la manche ---
+        m_humain.getMain().clear();
+        m_humain.getPioche().clear();
+
+        for (int i = 0; i < 8; i++) { m_humain.getPioche().add(new CarteEcureuil()); }
+
+        if (!"Louveteau".equals(m_carteSacrifieeNom)) m_humain.getPioche().add(new CarteLouveteau());
+        if (!"Punaise".equals(m_carteSacrifieeNom))   m_humain.getPioche().add(new CartePunaise());
+        if (!"PorcEpic".equals(m_carteSacrifieeNom))   m_humain.getPioche().add(new CartePorcEpic());
+        if (!"Vipere".equals(m_carteSacrifieeNom))    m_humain.getPioche().add(new CarteVipere());
+        if (!"Elan".equals(m_carteSacrifieeNom))      m_humain.getPioche().add(new CarteElan());
+        if (!"Chat".equals(m_carteSacrifieeNom))      m_humain.getPioche().add(new CarteChat());
+        if (!"Hermine".equals(m_carteSacrifieeNom))   m_humain.getPioche().add(new CarteHermine());
+
+        for (Carte carteBonus : m_cartesBonus) {
+            if (!carteBonus.getNom().equals(m_carteSacrifieeNom)) {
+                m_humain.getPioche().add(carteBonus);
+            }
+        }
+
+        m_humain.melangerPioche();
+
+
+        m_ordinateur.getMain().clear();
+        m_ordinateur.getPioche().clear();
+
+        // Pioche de l'ordinateur selon la manche
         if (m_numeroPartie == 1) {
             // Manche 1 : Facile (que des Coyotes et des Moineaux)
             for (int i = 0; i < 8; i++) { m_ordinateur.getPioche().add(new CarteCoyote()); }
@@ -115,7 +197,14 @@ public class GestionnaireJeu {
         }
 
 
-        // 4. Pioche de départ (4 cartes chacun)
+        // Un rocher bloque la case index 1 (B2) du joueur
+        m_plateau.getLigneJoueur()[1] = new CarteRocher();
+
+        // Un sapin bloque la case index 3 (A4) de l'ordinateur
+        m_plateau.getLigneAdversaire()[3] = new CarteSapin();
+
+
+
         for (int i = 0; i < 4; i++) {
             m_humain.piocherCarte();
             m_ordinateur.piocherCarte();
@@ -123,81 +212,86 @@ public class GestionnaireJeu {
     }
 
     public void prevoirProchainCoupOrdinateur() {
-        // --- MANCHE 1 ---
+        // MANCHE 1 : Introduction soft
         if (m_numeroPartie == 1) {
-            if (m_numeroTour == 0) { // Avant le Tour 1
+            if (m_numeroTour == 0) {
                 m_plateau.preparerAttaqueAdversaire(new CarteLouveteau(), 0);
                 m_plateau.preparerAttaqueAdversaire(new CarteMoineau(), 2);
             }
-            else if (m_numeroTour == 1) { // Avant le Tour 2
+            else if (m_numeroTour == 1) {
                 m_plateau.preparerAttaqueAdversaire(new CarteCoyote(), 1);
             }
         }
-        // --- MANCHE 2 ---
+        // MANCHE 2
         else if (m_numeroPartie == 2) {
             if (m_numeroTour == 0) {
-                // Elle commence plus fort : une Punaise pour t'affaiblir dès le départ
                 m_plateau.preparerAttaqueAdversaire(new CartePunaise(), 1);
             }
             else if (m_numeroTour == 1) {
-                // Tour 2 : un Loup arrive en case 3 !
-                m_plateau.preparerAttaqueAdversaire(new CarteLoup(), 3);
+                m_plateau.preparerAttaqueAdversaire(new CartePorcEpic(), 0);
             }
             else if (m_numeroTour == 2) {
-                m_plateau.preparerAttaqueAdversaire(new CarteCoyote(), 0);
+                m_plateau.preparerAttaqueAdversaire(new CarteCoyote(), 2);
             }
         }
-        // --- MANCHE 3 (BOSS) ---
+        // MANCHE 3 : Le boss final
         else if (m_numeroPartie == 3) {
             if (m_numeroTour == 0) {
-                // Direct un Corbeau volant en case 2
                 m_plateau.preparerAttaqueAdversaire(new CarteCorbeau(), 2);
             }
             else if (m_numeroTour == 1) {
-                // L'ordinateur pose un énorme Grizzly en plein milieu !
                 m_plateau.preparerAttaqueAdversaire(new CarteGrizzly(), 1);
             }
-            else if (m_numeroTour == 3) {
-                m_plateau.preparerAttaqueAdversaire(new CarteLoup(), 0);
+            else if (m_numeroTour == 2) {
+                m_plateau.preparerAttaqueAdversaire(new CarteElan(), 0);
             }
         }
     }
 
-    public void jouerTourOrdinateur(){
-
+    public void jouerTourOrdinateur() {
+        for (int i = 0; i < 4; i++) {
+            Carte cartePrevue = m_plateau.getLignePrevisionsAdversaire()[i];
+            if (cartePrevue != null) {
+                if (m_plateau.getCarteAuPoste(false, i) == null) {
+                    m_plateau.poserCarteAdversaire(cartePrevue, i);
+                    m_plateau.getLignePrevisionsAdversaire()[i] = null;
+                }
+            }
+        }
     }
 
     public void lancerAttaques(Joueur attaquant) {
         boolean estHumain = (attaquant == m_humain);
 
         for (int i = 0; i < 4; i++) {
-            // Récupérer la carte sur la ligne correspondante à l'attaquant
             Carte carteAttaquante = m_plateau.getCarteAuPoste(estHumain, i);
 
             if (carteAttaquante != null && carteAttaquante.getAttaque() > 0) {
                 Carte carteAdverse = m_plateau.getCarteAuPoste(!estHumain, i);
 
-                if (carteAttaquante.estVolant() || carteAdverse == null) {
-                    // Attaque directe au score
-                    if (estHumain) {
-                        m_score += carteAttaquante.getAttaque();
-                    } else {
-                        m_score -= carteAttaquante.getAttaque();
-                    }
-                    InterfaceConsole.afficherDegatsScore(carteAttaquante, carteAttaquante.getAttaque());
-                } else {
-                    // Attaque sur la carte en face
-                    carteAdverse.perdrePointsDeVie(carteAttaquante.getAttaque());
-                    InterfaceConsole.afficherDegatsCarte(carteAttaquante, carteAdverse, carteAttaquante.getAttaque());
+                int degatsAInfliger = GestionnairePouvoirs.appliquerPuant(carteAdverse, carteAttaquante.getAttaque());
 
-                    // Vérifier si la carte adverse est morte
+                if (carteAttaquante.estVolant() || carteAdverse == null) {
+                    if (estHumain) {
+                        m_score += degatsAInfliger;
+                    } else {
+                        m_score -= degatsAInfliger;
+                    }
+                    InterfaceConsole.afficherDegatsScore(carteAttaquante, degatsAInfliger);
+                } else {
+                    carteAdverse.perdrePointsDeVie(degatsAInfliger);
+                    InterfaceConsole.afficherDegatsCarte(carteAttaquante, carteAdverse, degatsAInfliger);
+
+                    GestionnairePouvoirs.appliquerContactEtPiques(carteAttaquante, carteAdverse, degatsAInfliger, estHumain, i, m_plateau);
+
                     if (carteAdverse.getPV() <= 0) {
                         m_plateau.retirerCarte(!estHumain, i);
-                        // Ajouter un os au défenseur si besoin pour la suite !
                     }
                 }
             }
         }
+
+        GestionnairePouvoirs.appliquerCoureurs(estHumain, m_plateau);
     }
 
     public boolean verifierFinDePartie(){
@@ -226,7 +320,7 @@ public class GestionnaireJeu {
     }
 
     public boolean verifierFinDuJeu(){
-        if(m_numeroPartie == 3)
+        if(m_numeroPartie > 3)
         {
             return true;
         }
@@ -253,5 +347,22 @@ public class GestionnaireJeu {
     public int getnbVictoire ()
     {
         return this.m_nbVictoire;
+    }
+
+
+    private void proposerChoixCarteBonus() {
+        InterfaceConsole.choixBonusAffichage();
+
+        String choix = InterfaceConsole.recupererChoixBonus();
+
+        if (choix.equals("1")) {
+            Carte grizzly = new CarteGrizzly();
+            m_cartesBonus.add(grizzly);
+            InterfaceConsole.validBonus(grizzly);
+        } else {
+            Carte corbeau = new CarteCorbeau();
+            m_cartesBonus.add(corbeau);
+            InterfaceConsole.validBonus(corbeau);
+        }
     }
 }

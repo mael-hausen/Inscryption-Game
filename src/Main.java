@@ -4,6 +4,7 @@ import jeu.Joueur;
 import animaux.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Main
@@ -11,21 +12,8 @@ public class Main
     public static void main(String[] args)
     {
 
-        System.out.println("Another challenger... It has been ages.");
-
-
-        List<Carte> P1 = new ArrayList<>();
-        for (int i = 0; i < 10; i++)
-        {
-            P1.add(new CarteEcureuil());
-        }
-        P1.add(new CarteChat());
-        P1.add(new CarteMoineau());
-        P1.add(new CarteCoyote());
-        P1.add(new CarteCorbeau());
-        P1.add(new CartePunaise());
-
-        Joueur player = new Joueur("Player 1",P1);
+        System.out.println("Un autre voyageur... Ça fait une éternité que je n'en ai pas vu dans cette forêt.");
+        Joueur player = new Joueur("Player");
 
         GestionnaireJeu g1 = new GestionnaireJeu(player);
         g1.demarrerJeu();

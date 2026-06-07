@@ -74,60 +74,88 @@ public class Plateau {
 
 
     public void traiterActionPlacement(String action, Joueur joueur) {
-        // Découpe la commande par les espaces
-        String[] parties = action.split("\\s+");
+        String[] parties = action.split(" ");
 
         if (parties.length != 3) {
-            presentation.InterfaceConsole.afficherErreur("Format incorrect. Utilisez : placer <num_carte> <position>");
+            presentation.InterfaceConsole.afficherErreur("Format incorrect. Exemple : placer 0 B1");
             return;
         }
 
         try {
-            // -1 car le joueur ne compte pas en 0-1-2-3 mais en 1-2-3-4
             int indexCarte = Integer.parseInt(parties[1]) - 1;
-
-            // Récupération de la position (ex : B1 -> 1)
-            String position = parties[2].replaceAll("[^0-9]", "");
-            if (position.isEmpty()) {
-                presentation.InterfaceConsole.afficherErreur("Position invalide. Utilisez B1, B2, B3 ou B4.");
-                return;
-            }
-            int positionPlateau = Integer.parseInt(position) - 1; // Index 0 à 3
+            String numPosition = parties[2].substring(1);
+            int positionPlateau = Integer.parseInt(numPosition) - 1;
 
             List<Carte> mainJoueur = joueur.getMain();
             if (indexCarte < 0 || indexCarte >= mainJoueur.size()) {
-                presentation.InterfaceConsole.afficherErreur("Numéro de carte invalide. Vous avez " + mainJoueur.size() + " cartes.");
+                presentation.InterfaceConsole.afficherErreur("Cette carte n'existe pas dans votre main.");
                 return;
             }
 
             Carte carteAJouer = mainJoueur.get(indexCarte);
 
-            // Vérification des coûts (Sang / Os)
             if (carteAJouer.getCoutOs() > joueur.getReserveOs()) {
-                presentation.InterfaceConsole.afficherErreur("Ressources insuffisantes (Os manquants) !");
+                presentation.InterfaceConsole.afficherErreur("Pas assez d'os !");
                 return;
             }
 
-            if (carteAJouer.getCoutSang() > 0) {
-                presentation.InterfaceConsole.afficherErreur("Cette carte nécessite " + carteAJouer.getCoutSang() + " sacrifice(s) !");
+            if (carteAJouer.getCoutSang() > joueur.getSangTour()) {
+                presentation.InterfaceConsole.afficherErreur("Pas assez de sang ! Sacrifiez des cartes d'abord.");
                 return;
             }
 
             boolean placementReussi = this.poserCarteJoueur(carteAJouer, positionPlateau);
 
             if (placementReussi) {
+                joueur.ajouterOs(-carteAJouer.getCoutOs());
+                joueur.ajouterSang(-carteAJouer.getCoutSang());
+
                 mainJoueur.remove(indexCarte);
 
-                // Payer le coût en os si la carte en consomme
-                if (carteAJouer.getCoutOs() > 0) {
-                    joueur.ajouterOs(-carteAJouer.getCoutOs());
-                }
+                System.out.println("[SUCCÈS] " + carteAJouer.getNom() + " est sur le terrain !");
             } else {
-                presentation.InterfaceConsole.afficherErreur("Emplacement occupé ou invalide ! Éliminez l'obstacle d'abord s'il y en a un.");
+                presentation.InterfaceConsole.afficherErreur("L'emplacement est déjà occupé !");
             }
 
-        } catch (NumberFormatException e) {
-            presentation.InterfaceConsole.afficherErreur("Les paramètres de la commande doivent contenir des chiffres.");
+        } catch (Exception e) {
+            presentation.InterfaceConsole.afficherErreur("Commande invalide. Exemple correct : placer 0 B1");
+        }
+    }
+
+    public void traiterActionSacrifice(String action, Joueur joueur) {
+        String[] parties = action.split(" ");
+
+        if (parties.length != 2) {
+            presentation.InterfaceConsole.afficherErreur("Format incorrect. Utilisez : sacrifier <position> (ex: sacrifier B1)");
+            return;
+        }
+
+        try {
+            String positionStr = parties[1];
+
+            String numPosition = positionStr.substring(1);
+
+            int index = Integer.parseInt(numPosition) - 1;
+
+            Carte carteASacrifier = this.getCarteAuPoste(true, index);
+            if (carteASacrifier == null) {
+                presentation.InterfaceConsole.afficherErreur("Il n'y a aucune carte à sacrifier à cet emplacement !");
+                return;
+            }
+
+            if (carteASacrifier.getNom().equals("Rocher") || carteASacrifier.getNom().equals("Sapin")) {
+                presentation.InterfaceConsole.afficherErreur("Vous ne pouvez pas sacrifier un obstacle ! Ce n'est pas un être vivant...");
+                return;
+            }
+
+            this.retirerCarte(true, index);
+            joueur.ajouterSang(1);
+            joueur.ajouterOs(1);
+
+            System.out.println("[SACRIFICE] " + carteASacrifier.getNom() + " a été sacrifié ! (+1 Sang, +1 Os)");
+
+        } catch (Exception e) {
+            presentation.InterfaceConsole.afficherErreur("Commande invalide. Exemple correct : sacrifier B1");
         }
     }
 

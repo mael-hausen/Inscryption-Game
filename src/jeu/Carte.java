@@ -46,6 +46,22 @@ public class Carte {
     public int getCoutOs() {
         return 0;
     }
+
+    public String getPouvoir() {
+        return this.getPouvoir();
+    }
+
+    // Pour la croissance du Louveteau
+    public void incrementerTours() {
+    }
+
+    public int getToursSurTerrain() {
+        return 0;
+    }
+
+
+    public void setPouvoir(String pouvoir) {
+    }
 }
 
 
