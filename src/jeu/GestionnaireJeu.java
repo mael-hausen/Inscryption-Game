@@ -174,7 +174,7 @@ public class GestionnaireJeu {
 
         // 1. Les Écureuils de base
         int nbEcureuils = 8;
-        if ("Écureuil".equals(m_carteReceptriceNom) || "Écureuil".equals(m_carteSacrifieeNom)) {
+        if (NomCarte.ECUREUIL.getLibelle().equals(m_carteReceptriceNom) || NomCarte.ECUREUIL.getLibelle().equals(m_carteSacrifieeNom)) {
             nbEcureuils = 7;
         }
         for (int i = 0; i < nbEcureuils; i++) {
@@ -182,25 +182,25 @@ public class GestionnaireJeu {
         }
 
         // 2. Ajout des cartes de base
-        if (!"Louveteau".equals(m_carteSacrifieeNom) && !contientCarteBonus("Louveteau") && !"Louveteau".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.LOUVETEAU.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.LOUVETEAU.getLibelle()) && !NomCarte.LOUVETEAU.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CarteLouveteau());
         }
-        if (!"Punaise".equals(m_carteSacrifieeNom) && !contientCarteBonus("Punaise") && !"Punaise".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.PUNAISE.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.PUNAISE.getLibelle()) && !NomCarte.PUNAISE.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CartePunaise());
         }
-        if (!"PorcEpic".equals(m_carteSacrifieeNom) && !contientCarteBonus("PorcEpic") && !"PorcEpic".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.PORC_EPIC.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.PORC_EPIC.getLibelle()) && !NomCarte.PORC_EPIC.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CartePorcEpic());
         }
-        if (!"Vipère".equals(m_carteSacrifieeNom) && !contientCarteBonus("Vipère") && !"Vipère".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.VIPERE.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.VIPERE.getLibelle()) && !NomCarte.VIPERE.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CarteVipere());
         }
-        if (!"Élan".equals(m_carteSacrifieeNom) && !contientCarteBonus("Élan") && !"Élan".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.ELAN.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.ELAN.getLibelle()) && !NomCarte.ELAN.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CarteElan());
         }
-        if (!"Chat".equals(m_carteSacrifieeNom) && !contientCarteBonus("Chat") && !"Chat".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.CHAT.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.CHAT.getLibelle()) && !NomCarte.CHAT.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CarteChat());
         }
-        if (!"Hermine".equals(m_carteSacrifieeNom) && !contientCarteBonus("Hermine") && !"Hermine".equals(m_carteReceptriceNom)) {
+        if (!NomCarte.HERMINE.getLibelle().equals(m_carteSacrifieeNom) && !contientCarteBonus(NomCarte.HERMINE.getLibelle()) && !NomCarte.HERMINE.getLibelle().equals(m_carteReceptriceNom)) {
             m_humain.getPioche().add(new CarteHermine());
         }
 
@@ -211,47 +211,17 @@ public class GestionnaireJeu {
 
         m_humain.melangerPioche();
 
-        m_ordinateur.getMain().clear();
-        m_ordinateur.getPioche().clear();
 
-        // Configuration de la pioche de l'ordinateur selon la manche
-        if (m_numeroPartie == 1) {
-            for (int i = 0; i < 8; i++) {
-                m_ordinateur.getPioche().add(new CarteCoyote());
-            }
-            for (int i = 0; i < 7; i++) {
-                m_ordinateur.getPioche().add(new CarteMoineau());
-            }
-        }
-        else if (m_numeroPartie == 2) {
-            for (int i = 0; i < 5; i++) {
-                m_ordinateur.getPioche().add(new CarteCoyote());
-            }
-            for (int i = 0; i < 5; i++) {
-                m_ordinateur.getPioche().add(new CartePunaise());
-            }
-            for (int i = 0; i < 5; i++) {
-                m_ordinateur.getPioche().add(new CarteLoup());
-            }
-        }
-        else {
-            for (int i = 0; i < 5; i++) {
-                m_ordinateur.getPioche().add(new CarteCorbeau());
-            }
-            for (int i = 0; i < 5; i++) {
-                m_ordinateur.getPioche().add(new CarteLoup());
-            }
-            for (int i = 0; i < 5; i++) {
-                m_ordinateur.getPioche().add(new CarteGrizzly());
-            }
-        }
+
+
+
 
         m_plateau.getLigneJoueur()[1] = new CarteRocher();
         m_plateau.getLigneAdversaire()[3] = new CarteSapin();
 
         for (int i = 0; i < 4; i++) {
             m_humain.piocherCarte();
-            m_ordinateur.piocherCarte();
+
         }
     }
 
