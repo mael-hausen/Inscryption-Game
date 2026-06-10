@@ -1,0 +1,240 @@
+@startuml Inscryption_Phase_1_Francais
+
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package jeu {
+
+    abstract class Carte <<abstract>> {
+        - m_nom : String
+        - m_pv : Integer
+        - m_pouvoir : String = "Aucun"
+        + Carte(nom : String, pv : Integer)
+        + getNom() : String
+        + getPV() : Integer
+        + setPV(pv : Integer)
+        + estMorte() : Boolean
+        + getAttaque() : Integer
+        + estVolant() : Boolean
+        + perdrePointsDeVie(montant : Integer)
+        + getCoutSang() : Integer
+        + getCoutOs() : Integer
+        + getPouvoir() : String
+        + setPouvoir(pouvoir : String)
+        + incrementerTours()
+        + getToursSurTerrain() : Integer
+    }
+
+    abstract class CarteAnimal <<abstract>> {
+        - m_attaque : Integer
+        - m_coutSang : Integer
+        - m_coutOs : Integer
+        - m_estVolant : Boolean
+        # toursSurTerrain : Integer = 0
+        + CarteAnimal(nom : String, pv : Integer, att : Integer, sang : Integer, os : Integer, volant : Boolean)
+        + getAttaque() : Integer
+        + getCoutSang() : Integer
+        + getCoutOs() : Integer
+        + estVolant() : Boolean
+        + getToursSurTerrain() : Integer
+        + incrementerTours()
+    }
+
+    abstract class CarteObstacle <<abstract>> {
+        + CarteObstacle(nom : String, pv : Integer)
+    }
+
+    package animaux {
+        class CarteChat {
+            + CarteChat()
+        }
+        class CarteGrizzly {
+            + CarteGrizzly()
+        }
+        class CarteCoyote {
+            + CarteCoyote()
+        }
+        class CarteMoineau {
+            + CarteMoineau()
+        }
+        class CarteCorbeau {
+            + CarteCorbeau()
+        }
+        class CarteEcureuil {
+            + CarteEcureuil()
+        }
+        class CarteHermine {
+            + CarteHermine()
+        }
+        class CarteLouveteau {
+            + CarteLouveteau()
+        }
+        class CarteLoup {
+            + CarteLoup()
+        }
+        class CartePunaise {
+            + CartePunaise()
+        }
+        class CartePorcEpic {
+            + CartePorcEpic()
+        }
+        class CarteElan {
+            + CarteElan()
+        }
+        class CarteVipere {
+            + CarteVipere()
+        }
+    }
+
+    package Obstacles {
+        class CarteRocher {
+            + CarteRocher()
+        }
+        class CarteSapin {
+            + CarteSapin()
+        }
+    }
+
+    class Joueur {
+        - m_nom : String
+        - m_main : List<Carte>
+        - m_pioche : List<Carte>
+        - m_reserveOs : Integer
+        - m_sangTour : Integer
+        + Joueur(nom : String)
+        + Joueur(nom : String, p : List<Carte>)
+        + piocherCarte()
+        + ajouterOs(quantite : Integer)
+        + melangerPioche()
+        + getNom() : String
+        + getMain() : List<Carte>
+        + getPioche() : List<Carte>
+        + getReserveOs() : Integer
+        + getSangTour() : Integer
+        + ajouterSang(quantite : Integer)
+        + reinitialiserSang()
+        + reinitialiserOs()
+    }
+
+    class Plateau {
+        - ligneAdversaire : Carte[]
+        - ligneJoueur : Carte[]
+        - lignePrevisionsAdversaire : Carte[]
+        + Plateau()
+        + poserCarteJoueur(carte : Carte, position : Integer) : Boolean
+        + poserCarteAdversaire(carte : Carte, position : Integer) : Boolean
+        + retirerCarte(typePlayer : Boolean, position : Integer) : Boolean
+        + preparerAttaqueAdversaire(carte : Carte, position : Integer)
+        + traiterActionPlacement(action : String, joueur : Joueur)
+        + traiterActionSacrifice(action : String, joueur : Joueur)
+        + getCarteAuPoste(estHumain : Boolean, index : Integer) : Carte
+        + getLigneJoueur() : Carte[]
+        + getLigneAdversaire() : Carte[]
+        + getLignePrevisionsAdversaire() : Carte[]
+    }
+
+    class GestionnaireJeu {
+        - m_score : Integer
+        - m_humain : Joueur
+        - m_ordinateur : Joueur
+        - m_plateau : Plateau
+        - m_numeroTour : Integer
+        - m_numeroPartie : Integer
+        - m_nbVictoire : Integer
+        - m_cartesBonus : List<Carte>
+        - m_carteSacrifieeNom : String
+        - m_carteReceptriceNom : String
+        + GestionnaireJeu(joueur : Joueur)
+        + demarrerJeu()
+        + demarrerPartie()
+        - initialiserPartie()
+        - contientCarteBonus(nom : String) : Boolean
+        + prevoirProchainCoupOrdinateur()
+        + jouerTourOrdinateur()
+        + lancerAttaques(attaquant : Joueur)
+        + verifierFinDePartie() : Boolean
+        + verifierFinDuJeu() : Boolean
+        - proposerChoixCarteBonus()
+        + getScore() : Integer
+        + getNumeroTour() : Integer
+        + getNumeroPartie() : Integer
+        + getPlateau() : Plateau
+        + getHumain() : Joueur
+        + getOrdinateur() : Joueur
+        + getnbVictoire() : Integer
+    }
+
+    class GestionnairePouvoirs {
+        {static} + appliquerPuant(adverse : Carte, degatsInitiaux : Integer) : Integer
+        {static} + appliquerContactEtPiques(attaquant : Carte, cible : Carte, degats : Integer, estHumain : Boolean, index : Integer, plateau : Plateau)
+        {static} + appliquerCoureurs(estHumain : Boolean, plateau : Plateau)
+        {static} + appliquerCroissance(plateau : Plateau)
+        {static} - transformerLigne(ligne : Carte[])
+        {static} + appliquerPierreSacrifice(collection : List<Carte>, outNomSacrifie : String[]) : Carte
+    }
+}
+
+package presentation {
+    class InterfaceConsole {
+        {static} + afficherDebutJeu()
+        {static} + afficherFinJeu(nbVictoire : Integer)
+        {static} + afficherNvPartie()
+        {static} + afficherPlateauEtMain(jeu : GestionnaireJeu)
+        {static} + recupererActionJoueur() : String
+        {static} + afficherErreur(message : String)
+        {static} + abandonAffichage()
+        {static} + piocherCarteAffichage()
+        {static} + afficherFinManche(score : Integer, numPartie : Integer)
+        {static} + afficherDegatsScore(carte : Carte, degats : Integer)
+        {static} + afficherDegatsCarte(att : Carte, cible : Carte, degats : Integer)
+        {static} + choixBonusAffichage()
+        {static} + recupererChoixBonus() : String
+        {static} + validBonus(carte : Carte)
+        {static} + choisirCarteASacrifierPierre(coll : List<Carte>) : Integer
+        {static} + choisirCarteReceptricePierre(coll : List<Carte>, pwr : String) : Integer
+        {static} + afficherMessagePouvoir(type : Integer)
+        {static} + afficherPouvoirContactMortel(nom : String)
+        {static} + afficherPouvoirPiquesPointues(cible : String, att : String)
+        {static} + afficherPouvoirCoureur(nom : String, dir : String)
+        {static} + afficherPouvoirCroissance(ancien : String, nouveau : String)
+    }
+}
+
+' Relations d'héritage
+Carte <|-- CarteAnimal
+Carte <|-- CarteObstacle
+
+' Héritages des animaux
+CarteAnimal <|-- CarteChat
+CarteAnimal <|-- CarteGrizzly
+CarteAnimal <|-- CarteCoyote
+CarteAnimal <|-- CarteMoineau
+CarteAnimal <|-- CarteCorbeau
+CarteAnimal <|-- CarteEcureuil
+CarteAnimal <|-- CarteHermine
+CarteAnimal <|-- CarteLouveteau
+CarteAnimal <|-- CarteLoup
+CarteAnimal <|-- CartePunaise
+CarteAnimal <|-- CarteElan
+CarteAnimal <|-- CartePorcEpic
+CarteAnimal <|-- CarteVipere
+
+' Héritages des obstacles
+CarteObstacle <|-- CarteRocher
+CarteObstacle <|-- CarteSapin
+
+' Relations de possession
+GestionnaireJeu "1" *-- "1" Plateau : possède >
+GestionnaireJeu "1" *-- "2" Joueur : gère >
+Joueur "1" *-- "0..*" Carte : possède main/pioche >
+Plateau "1" --> "0..4" Carte : contient lignes >
+
+' Dépendances et utilisations des classes utilitaires
+InterfaceConsole ..> GestionnaireJeu : utilise >
+GestionnaireJeu ..> GestionnairePouvoirs : délègue les règles >
+GestionnairePouvoirs ..> Plateau : modifie >
+GestionnairePouvoirs ..> InterfaceConsole : notifie >
+Plateau ..> InterfaceConsole : affiche erreurs >
+
+@enduml
