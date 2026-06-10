@@ -5,8 +5,6 @@ import static org.junit.Assert.*;
 
 public class CarteTest {
 
-    // ─── Construction ───────────────────────────────────────────────────────────
-
     @Test
     public void testNomEtPVInitiaux() {
         Carte c = new Carte("Test", 3);
@@ -19,8 +17,6 @@ public class CarteTest {
         Carte c = new Carte("Test", 3);
         assertEquals(Pouvoir.AUCUN, c.getPouvoir());
     }
-
-    // ─── PV / dégâts ────────────────────────────────────────────────────────────
 
     @Test
     public void testPerdrePointsDeVie() {
@@ -50,8 +46,6 @@ public class CarteTest {
         assertFalse(c.estMorte());
     }
 
-    // ─── Pouvoir ────────────────────────────────────────────────────────────────
-
     @Test
     public void testSetPouvoir() {
         Carte c = new Carte("Test", 2);
@@ -65,8 +59,6 @@ public class CarteTest {
         c.setPouvoir(Pouvoir.CONTACT_MORTEL);
         assertEquals(Pouvoir.CONTACT_MORTEL, c.getPouvoir());
     }
-
-    // ─── Valeurs par défaut de Carte (non animal) ────────────────────────────────
 
     @Test
     public void testAttaqueDefautZero() {

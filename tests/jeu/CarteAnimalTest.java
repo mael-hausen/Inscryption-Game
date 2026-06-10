@@ -6,8 +6,6 @@ import static org.junit.Assert.*;
 
 public class CarteAnimalTest {
 
-    // ─── Statistiques des cartes concrètes ──────────────────────────────────────
-
     @Test
     public void testChatStats() {
         CarteAnimal chat = new CarteChat();
@@ -83,8 +81,6 @@ public class CarteAnimalTest {
         assertEquals(4, c.getCoutOs());
         assertEquals(0, c.getCoutSang());
     }
-
-    // ─── toursSurTerrain ────────────────────────────────────────────────────────
 
     @Test
     public void testToursSurTerrainInitialZero() {

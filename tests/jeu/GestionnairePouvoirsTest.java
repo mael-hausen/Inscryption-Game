@@ -15,8 +15,6 @@ public class GestionnairePouvoirsTest {
         plateau = new Plateau();
     }
 
-    // ─── appliquerPuant ─────────────────────────────────────────────────────────
-
     @Test
     public void testPuantReduitDegats() {
         CartePunaise punaise = new CartePunaise();
@@ -43,8 +41,6 @@ public class GestionnairePouvoirsTest {
         int degats = GestionnairePouvoirs.appliquerPuant(null, 3);
         assertEquals(3, degats);
     }
-
-    // ─── appliquerContactEtPiques : Contact mortel ──────────────────────────────
 
     @Test
     public void testContactMortelTueAnimal() {
@@ -87,8 +83,6 @@ public class GestionnairePouvoirsTest {
         assertEquals(pvInitial, loup.getPV());
     }
 
-    // ─── appliquerContactEtPiques : Piques pointues ─────────────────────────────
-
     @Test
     public void testPiquesPointuesBlesseLAttaquant() {
         CarteLoup loup = new CarteLoup();
@@ -109,8 +103,6 @@ public class GestionnairePouvoirsTest {
         GestionnairePouvoirs.appliquerContactEtPiques(loup, porcEpic, 0, true, 0, plateau);
         assertEquals(pvLoupInitial, loup.getPV());
     }
-
-    // ─── appliquerCoureurs ──────────────────────────────────────────────────────
 
     @Test
     public void testCoureurSeDeplaceADroite() {
@@ -157,8 +149,6 @@ public class GestionnairePouvoirsTest {
         GestionnairePouvoirs.appliquerCoureurs(true, plateau);
         assertEquals(loup, plateau.getCarteAuPoste(true, 0));
     }
-
-    // ─── appliquerCroissance ────────────────────────────────────────────────────
 
     @Test
     public void testLouvetauTransformeEnLoupApresUnTour() {

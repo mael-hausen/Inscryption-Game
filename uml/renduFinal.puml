@@ -1,9 +1,5 @@
 @startuml Inscryption_Phase_1_Francais
 
-skinparam style strictuml
-skinparam classAttributeIconSize 0
-skinparam linetype ortho
-
 package jeu {
 
     abstract class Carte <<abstract>> {
@@ -148,14 +144,14 @@ package jeu {
         + GestionnaireJeu(joueur : Joueur)
         + demarrerJeu()
         + demarrerPartie()
-        - initialiserPartie()
-        - contientCarteBonus(nom : String) : Boolean
+        + initialiserPartie()
+        + contientCarteBonus(nom : String) : Boolean
         + prevoirProchainCoupOrdinateur()
         + jouerTourOrdinateur()
         + lancerAttaques(attaquant : Joueur)
         + verifierFinDePartie() : Boolean
         + verifierFinDuJeu() : Boolean
-        - proposerChoixCarteBonus()
+        + proposerChoixCarteBonus()
         + getScore() : Integer
         + getNumeroTour() : Integer
         + getNumeroPartie() : Integer
@@ -170,7 +166,7 @@ package jeu {
         {static} + appliquerContactEtPiques(attaquant : Carte, cible : Carte, degats : Integer, estHumain : Boolean, index : Integer, plateau : Plateau)
         {static} + appliquerCoureurs(estHumain : Boolean, plateau : Plateau)
         {static} + appliquerCroissance(plateau : Plateau)
-        {static} - transformerLigne(ligne : Carte[])
+        {static} + transformerLigne(ligne : Carte[])
         {static} + appliquerPierreSacrifice(collection : List<Carte>, outNomSacrifie : String[]) : Carte
     }
 }
@@ -201,11 +197,9 @@ package presentation {
     }
 }
 
-' Relations d'héritage
 Carte <|-- CarteAnimal
 Carte <|-- CarteObstacle
 
-' Héritages des animaux
 CarteAnimal <|-- CarteChat
 CarteAnimal <|-- CarteGrizzly
 CarteAnimal <|-- CarteCoyote
@@ -220,17 +214,14 @@ CarteAnimal <|-- CarteElan
 CarteAnimal <|-- CartePorcEpic
 CarteAnimal <|-- CarteVipere
 
-' Héritages des obstacles
 CarteObstacle <|-- CarteRocher
 CarteObstacle <|-- CarteSapin
 
-' Relations de possession (sans multiplicités textuelles)
 GestionnaireJeu *-- Plateau : possède >
 GestionnaireJeu *-- Joueur : gère >
 Joueur *-- Carte : possède main/pioche >
 Plateau --> Carte : contient lignes >
 
-' Dépendances et utilisations des classes utilitaires
 InterfaceConsole ..> GestionnaireJeu : utilise >
 GestionnaireJeu ..> GestionnairePouvoirs : délègue les règles >
 GestionnairePouvoirs ..> Plateau : modifie >

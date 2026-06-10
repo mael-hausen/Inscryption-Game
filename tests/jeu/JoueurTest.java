@@ -16,8 +16,6 @@ public class JoueurTest {
         joueur = new Joueur("Alice");
     }
 
-    // ─── Construction ───────────────────────────────────────────────────────────
-
     @Test
     public void testNom() {
         assertEquals("Alice", joueur.getNom());
@@ -43,8 +41,6 @@ public class JoueurTest {
         assertEquals(0, joueur.getSangTour());
     }
 
-    // ─── Pioche ─────────────────────────────────────────────────────────────────
-
     @Test
     public void testPiocherCarte() {
         joueur.getPioche().add(new CarteLoup());
@@ -68,8 +64,6 @@ public class JoueurTest {
         joueur.piocherCarte();
         assertEquals(loup, joueur.getMain().get(0));
     }
-
-    // ─── Ressources ─────────────────────────────────────────────────────────────
 
     @Test
     public void testAjouterOs() {
@@ -103,8 +97,6 @@ public class JoueurTest {
         joueur.reinitialiserSang();
         assertEquals(0, joueur.getSangTour());
     }
-
-    // ─── Constructeur avec pioche ────────────────────────────────────────────────
 
     @Test
     public void testConstructeurAvecPioche() {

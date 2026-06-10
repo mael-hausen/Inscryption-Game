@@ -15,8 +15,6 @@ public class PlateauTest {
         plateau = new Plateau();
     }
 
-    // ─── poserCarteJoueur ───────────────────────────────────────────────────────
-
     @Test
     public void testPoserCarteJoueurOk() {
         assertTrue(plateau.poserCarteJoueur(new CarteLoup(), 0));
@@ -35,8 +33,6 @@ public class PlateauTest {
         assertFalse(plateau.poserCarteJoueur(new CarteLoup(), 4));
     }
 
-    // ─── poserCarteAdversaire ───────────────────────────────────────────────────
-
     @Test
     public void testPoserCarteAdversaireOk() {
         assertTrue(plateau.poserCarteAdversaire(new CarteGrizzly(), 2));
@@ -49,7 +45,6 @@ public class PlateauTest {
         assertFalse(plateau.poserCarteAdversaire(new CarteCorbeau(), 2));
     }
 
-    // ─── retirerCarte ───────────────────────────────────────────────────────────
 
     @Test
     public void testRetirerCarteJoueur() {
@@ -75,8 +70,6 @@ public class PlateauTest {
         assertFalse(plateau.retirerCarte(true, 5));
     }
 
-    // ─── preparerAttaqueAdversaire ──────────────────────────────────────────────
-
     @Test
     public void testPreparerAttaque() {
         CarteLouveteau l = new CarteLouveteau();
@@ -87,13 +80,10 @@ public class PlateauTest {
     @Test
     public void testPreparerAttaquePositionInvalide() {
         plateau.preparerAttaqueAdversaire(new CarteLouveteau(), 10);
-        // Aucune exception, rien ne change
         for (int i = 0; i < 4; i++) {
             assertNull(plateau.getLignePrevisionsAdversaire()[i]);
         }
     }
-
-    // ─── getCarteAuPoste ────────────────────────────────────────────────────────
 
     @Test
     public void testGetCarteAuPosteVide() {
@@ -106,14 +96,10 @@ public class PlateauTest {
         assertNull(plateau.getCarteAuPoste(false, 4));
     }
 
-    // ─── Sacrifice ──────────────────────────────────────────────────────────────
-
     @Test
     public void testSacrificeObstacleImpossible() {
-        // Le sacrifice d'un Rocher doit être refusé (couverture de la logique NomCarte)
         plateau.poserCarteJoueur(new CarteRocher(), 0);
         Carte carte = plateau.getCarteAuPoste(true, 0);
-        // On vérifie que la carte est bien un Rocher et n'est pas sacrifiable
         assertEquals(NomCarte.ROCHER.getLibelle(), carte.getNom());
     }
 }
