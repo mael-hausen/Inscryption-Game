@@ -224,11 +224,11 @@ CarteAnimal <|-- CarteVipere
 CarteObstacle <|-- CarteRocher
 CarteObstacle <|-- CarteSapin
 
-' Relations de possession
-GestionnaireJeu "1" *-- "1" Plateau : possède >
-GestionnaireJeu "1" *-- "2" Joueur : gère >
-Joueur "1" *-- "0..*" Carte : possède main/pioche >
-Plateau "1" --> "0..4" Carte : contient lignes >
+' Relations de possession (sans multiplicités textuelles)
+GestionnaireJeu *-- Plateau : possède >
+GestionnaireJeu *-- Joueur : gère >
+Joueur *-- Carte : possède main/pioche >
+Plateau --> Carte : contient lignes >
 
 ' Dépendances et utilisations des classes utilitaires
 InterfaceConsole ..> GestionnaireJeu : utilise >
