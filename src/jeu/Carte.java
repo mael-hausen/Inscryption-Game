@@ -3,7 +3,7 @@ package jeu;
 public class Carte {
     private final String m_nom;
     private int m_pv;
-    private String m_pouvoir = "Aucun";
+    private Pouvoir m_pouvoir = Pouvoir.AUCUN;
 
     public Carte(String nom, int pv)
     {
@@ -48,7 +48,7 @@ public class Carte {
         return 0;
     }
 
-    public String getPouvoir() {
+    public Pouvoir getPouvoir() {
         return this.m_pouvoir;
     }
 
@@ -60,10 +60,7 @@ public class Carte {
         return 0;
     }
 
-
-    public void setPouvoir(String pouvoir) {
+    public void setPouvoir(Pouvoir pouvoir) {
         this.m_pouvoir = pouvoir;
     }
 }
-
-

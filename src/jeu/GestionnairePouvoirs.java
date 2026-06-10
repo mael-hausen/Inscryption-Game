@@ -8,7 +8,7 @@ public class GestionnairePouvoirs {
 
     // Reduit les dégâts si la carte en face est Puante
     public static int appliquerPuant(Carte adverse, int degatsInitiaux) {
-        if (adverse != null && "Puant".equals(adverse.getPouvoir())) {
+        if (adverse != null && adverse.getPouvoir() == Pouvoir.PUANT) {
             return Math.max(0, degatsInitiaux - 1);
         }
         return degatsInitiaux;
@@ -19,15 +19,15 @@ public class GestionnairePouvoirs {
         if (cible == null || degats <= 0) return;
 
         // Contact mortel (Ne marche pas sur Rocher ou Sapin)
-        if ("Contact mortel".equals(attaquant.getPouvoir())) {
-            if (!"Rocher".equals(cible.getNom()) && !"Sapin".equals(cible.getNom())) {
+        if (attaquant.getPouvoir() == Pouvoir.CONTACT_MORTEL) {
+            if (!NomCarte.ROCHER.getLibelle().equals(cible.getNom()) && !NomCarte.SAPIN.getLibelle().equals(cible.getNom())) {
                 cible.perdrePointsDeVie(cible.getPV());
                 InterfaceConsole.afficherPouvoirContactMortel(cible.getNom());
             }
         }
 
         // Piques pointues
-        if ("Piques pointues".equals(cible.getPouvoir())) {
+        if (cible.getPouvoir() == Pouvoir.PIQUES_POINTUES) {
             attaquant.perdrePointsDeVie(1);
             InterfaceConsole.afficherPouvoirPiquesPointues(cible.getNom(), attaquant.getNom());
             if (attaquant.getPV() <= 0) {
@@ -43,7 +43,7 @@ public class GestionnairePouvoirs {
 
         for (int i = 3; i >= 0; i--) {
             Carte c = plateau.getCarteAuPoste(estHumain, i);
-            if (c != null && "Coureur".equals(c.getPouvoir()) && !dejaDéplacé[i]) {
+            if (c != null && c.getPouvoir() == Pouvoir.COUREUR && !dejaDéplacé[i]) {
 
                 if (i + 1 < 4 && ligne[i + 1] == null) {
                     ligne[i + 1] = c;
@@ -72,10 +72,10 @@ public class GestionnairePouvoirs {
             if (c != null) {
                 c.incrementerTours();
 
-                if ("Croissance".equals(c.getPouvoir()) && c.getToursSurTerrain() >= 1) {
+                if (c.getPouvoir() == Pouvoir.CROISSANCE && c.getToursSurTerrain() >= 1) {
                     String ancienNom = c.getNom();
 
-                    if ("Louveteau".equals(ancienNom)) {
+                    if (NomCarte.LOUVETEAU.getLibelle().equals(ancienNom)) {
                         ligne[i] = new CarteLoup();
                     } else {
                         ligne[i] = new CarteLoup();
@@ -93,9 +93,9 @@ public class GestionnairePouvoirs {
 
         Carte sacrifiee = collection.remove(idxSacrifice);
         outNomSacrifie[0] = sacrifiee.getNom();
-        String pwr = sacrifiee.getPouvoir();
+        Pouvoir pwr = sacrifiee.getPouvoir();
 
-        if ("Aucun".equals(pwr) || pwr.isEmpty()) {
+        if (pwr == Pouvoir.AUCUN) {
             InterfaceConsole.afficherMessagePouvoir(1);
             return null;
         }
@@ -105,7 +105,7 @@ public class GestionnairePouvoirs {
             return null;
         }
 
-        int idxRecepteur = InterfaceConsole.choisirCarteReceptricePierre(collection, pwr);
+        int idxRecepteur = InterfaceConsole.choisirCarteReceptricePierre(collection, pwr.getLibelle());
         Carte cible = collection.get(idxRecepteur);
         cible.setPouvoir(pwr);
 

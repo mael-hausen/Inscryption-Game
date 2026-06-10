@@ -141,12 +141,12 @@ public class Plateau {
                 return;
             }
 
-            if (carteASacrifier.getNom().equals("Rocher") || carteASacrifier.getNom().equals("Sapin")) {
+            if (NomCarte.ROCHER.getLibelle().equals(carteASacrifier.getNom()) || NomCarte.SAPIN.getLibelle().equals(carteASacrifier.getNom())) {
                 presentation.InterfaceConsole.afficherErreur("Vous ne pouvez pas sacrifier un obstacle ! Ce n'est pas un être vivant...");
                 return;
             }
 
-            if ("Nombreuses Vies".equals(carteASacrifier.getPouvoir())) {
+            if (carteASacrifier.getPouvoir() == Pouvoir.NOMBREUSES_VIES) {
                 System.out.println("[POUVOIR] Le Chat miaule... Son pouvoir 'Nombreuses Vies' lui permet de survivre au sacrifice !");
                 joueur.ajouterSang(1);
                 System.out.println("[SACRIFICE] " + carteASacrifier.getNom() + " a été sacrifié ! (+1 Sang)");
